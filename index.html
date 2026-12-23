@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>热点雷达 · 选题工作台</title>
+<style>:root{--red:#fa3c1b;--ink:#131312;--line:#c9c9c5;--paper:#f8f8f5;--dim:#575754}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0;min-width:0}
+button,select,summary{cursor:pointer}button,select,small,.muted,.meta,details,#note{font-size:14px}button{font-weight:550}button:hover,a:hover,summary:hover{color:#c72a0d}button:disabled{opacity:.46;cursor:default}
+.wrap{width:min(92%,1480px);margin:auto}.row,.top,nav,form,.meta,.tags{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.push{margin-left:auto}.top{height:66px;gap:16px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-1px}.mark{width:23px;height:23px;border-radius:50%;background:var(--red);position:relative}.mark:after{content:"";position:absolute;inset:0 0 50% 50%;background:var(--paper)}
+#settings,#refresh,#cancel{border:1px solid;padding:7px 13px}#settings:hover,#refresh:hover,#cancel:hover{background:var(--ink);color:white}#date{font-weight:600;letter-spacing:.03em}.hero{background:var(--red);display:grid;grid-template-columns:41% 42% 17%;align-items:center;position:relative;overflow:hidden;isolation:isolate;padding:clamp(36px,4.1vw,72px) 0}
+h1{font-size:clamp(58px,6.95vw,114px);line-height:1.06;letter-spacing:-.07em;margin:0 0 0 6%;font-weight:900;-webkit-text-stroke:.018em}.rings{position:absolute;right:-1px;height:100%;width:16%;z-index:-1}form{background:white;flex-wrap:nowrap;gap:10px;padding-left:16px}form svg{flex:none}form input{flex:1;height:56px;outline:0}form:focus-within{outline:2px solid}.main{color:white;background:var(--ink);padding:12px 24px}.main:hover{background:#343431;color:white}form button.main{height:56px;font-size:16px}.tags{margin-top:12px;gap:6px 16px;font-size:14px}.tags button{text-decoration:underline;text-underline-offset:4px}.tags button:hover{color:white}
+nav{gap:34px;border-bottom:2px solid;margin-bottom:24px}nav button{font-size:17px;padding:18px 0 15px;border-bottom:5px solid transparent;margin-bottom:-2px}nav button:last-child{order:-1}nav .active{border-color:var(--red);font-weight:800}#note{margin:-9px 0 16px;color:#9d2a13}#note:empty,#extra:empty{display:none}#extra{padding-bottom:16px}a{color:inherit;text-decoration:none}#extra a{text-decoration:underline}
+section{display:grid;grid-template-columns:minmax(235px,23%) minmax(0,1fr);gap:4%}.filters .row{gap:5px 6px;padding:15px 0;border-bottom:1px solid var(--line)}.filters span{width:100%;font-weight:650;font-size:15px;margin-bottom:4px}.filters button{padding:5px 8px;font-weight:400}.filters .active{color:white;background:var(--ink)}.filters .head{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters .head select{width:100%}.filters .sources{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sources span,#source{grid-column:1/-1}#source{grid-row:3}#reset{padding:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}.filters>.row.filterhead,.bar{height:54px;padding:0 0 12px;border-bottom:2px solid var(--ink)}.filterhead b{font-size:20px;letter-spacing:-.04em}
+select{padding:8px 23px 8px 9px;border:1px solid #aaa;appearance:none;background:linear-gradient(45deg,transparent 49%,#121212 50%) right 13px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 49%,#121212 50%) right 8px center/5px 5px no-repeat}select:hover{border-color:#111}
+details{padding-top:12px;color:var(--dim)}summary{margin-bottom:6px}h2{margin:0;font-size:clamp(23px,2vw,32px);letter-spacing:-.05em;line-height:1.2}#count{color:#c92909;font-size:19px}#status{font-size:13px;margin-left:auto}#sort{margin-left:0}.bar{flex-wrap:nowrap;gap:12px}.bar h2{white-space:nowrap}.bar #status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+article{display:grid;grid-template-columns:clamp(54px,6.2vw,105px) minmax(0,1fr) 36px;padding:23px 0;border-bottom:1px solid var(--line);align-items:start}article:hover{background:#efefec}.num{font-size:clamp(32px,3.25vw,54px);letter-spacing:-.08em;font-weight:650;line-height:1;color:#777773}.ranked article:nth-child(-n+3) .num,.on{color:#e33210}article a{font-size:clamp(19px,1.6vw,26px);letter-spacing:-.025em;font-weight:650;line-height:1.38;overflow-wrap:anywhere}article:first-child a{font-size:clamp(22px,2.05vw,34px)}.meta{margin-top:8px;gap:4px 12px;color:var(--dim);overflow-wrap:anywhere}.meta+.meta{margin-top:4px}.pill{font-weight:600;color:#151515}.hot{color:#c92a0b}.fav{font-size:25px;line-height:1.1;padding:4px}.muted,small{color:var(--dim)}article details a{display:block;font-size:14px!important}#empty{padding:60px 0;color:var(--dim)}footer{margin:28px 0}main{padding-bottom:70px}dialog{width:min(92%,440px);padding:30px;border:0;border-top:9px solid var(--red);background:var(--paper)}dialog::backdrop{background:#1118}dialog h2{margin-bottom:18px}textarea,dialog input{padding:9px;border:1px solid}textarea{width:100%;margin:10px 0}#toggle{display:none}
+@media(max-width:1040px){.tags{gap:6px 11px}.tags span{display:none}.hero{grid-template-columns:39% 45% 16%}#status{max-width:170px}.top{gap:10px}.bar{gap:8px}#sort{max-width:106px}}
+@media(max-width:780px){.top{height:55px}.brand{font-size:19px}.mark{width:19px;height:19px}#schedule{display:none}#date{font-size:12px}.hero{display:block;padding:24px 16px 18px}.rings{width:32%;height:104px;top:0}h1{margin:0 0 23px;font-size:clamp(42px,11.5vw,65px)}form{padding-left:10px;gap:6px}form input,form button.main{height:45px}form button.main{padding:0 16px}.tags{gap:6px 14px}.tags button{font-size:14px}nav{gap:0;justify-content:space-between;margin-bottom:17px}nav button{font-size:15px;padding:13px 0 10px}section{display:block}.filters>.row.filterhead{height:auto;padding:0 0 10px;border-bottom:1px solid var(--line)}.filterhead b{font-size:16px}#toggle{display:inline-block;padding:2px 0 2px 14px;font-weight:600}.filters:not(.expanded) #options{display:none}.filters{margin-bottom:16px}.bar{height:auto;flex-wrap:wrap;padding-bottom:10px}.bar #status{order:6;max-width:100%;width:100%;margin:0}#refresh,#sort{margin-left:auto}#refresh,#settings{padding:5px 9px}article{grid-template-columns:43px minmax(0,1fr) 32px;padding:17px 0}.meta{font-size:13px;gap:4px 8px}.num{font-size:29px}.fav{font-size:22px}.filters .row{padding:10px 0}#note{font-size:13px;margin-top:0}.bar h2{font-size:22px}}
+@media(max-width:410px){#date{display:none}.tags{justify-content:space-between;gap:4px}#query{font-size:15px}}
+</style>
+<header class="wrap top"><div class="brand"><i class="mark"></i>Pulse Radar</div><span id="date"></span><div class="push"></div><small id="schedule"></small><button id="settings">订阅设置</button></header>
+<main class="wrap"><div class="hero"><h1>热点雷达</h1><svg class="rings" aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" stroke="#121211" fill="none"><circle cx="200" cy="100" r="14" stroke-width="5.0"/><circle cx="200" cy="100" r="35" stroke-width="5.9"/><circle cx="200" cy="100" r="56" stroke-width="6.8"/><circle cx="200" cy="100" r="77" stroke-width="7.7"/><circle cx="200" cy="100" r="98" stroke-width="8.6"/><circle cx="200" cy="100" r="119" stroke-width="9.5"/><circle cx="200" cy="100" r="140" stroke-width="10.4"/><circle cx="200" cy="100" r="161" stroke-width="11.3"/><circle cx="200" cy="100" r="182" stroke-width="12.2"/><circle cx="200" cy="100" r="203" stroke-width="13.1"/><circle cx="200" cy="100" r="224" stroke-width="14.0"/></svg><div><form id="form"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" placeholder="搜索行业、事件或关键词" maxlength="60" aria-label="搜索关键词"><button class="main">搜索</button></form><div class="tags" id="quick"></div></div>
+</div><nav id="tabs"></nav><div id="note"></div><div class="row" id="extra"></div>
+<section><div class="filters"><div class="row filterhead"><b>筛选</b><button id="reset" class="push">重置筛选</button><button id="toggle" aria-expanded="false">展开 ＋</button></div><div id="options"><div id="board" hidden><div class="row head"><span style="grid-column:1/-1">榜单设置</span><select class="push" id="weight" aria-label="榜单偏好"><option>均衡</option><option>故事优先</option><option>传播优先</option></select><select id="limit" aria-label="榜单长度"><option value="10">前 10 条</option><option value="30">前 30 条</option><option value="50">前 50 条</option></select></div>
+<div id="fields" class="row"></div><div id="angles" class="row"></div>
+<details><summary>榜单如何排序？</summary>按发布时间、同标题收录平台数、关联报道数与微博上榜信号综合排序。均衡模式给人物生活类适度加分，故事优先加分更多，传播优先取消故事加分。单一来源也能入榜。分类根据标题推断，含收入的个案需要核实。新闻按发布时间筛选，微博按首次上榜时间筛选。收录平台可能引用同一媒体，关联报道数为估算，非全网热搜排名。</details></div><div id="hours" class="row"></div><div id="types" class="row"></div><div class="row sources"><span>来源与形式</span><select id="platform" aria-label="平台"><option value="">全部平台</option><option>Google 新闻</option><option>必应新闻</option><option>中国新闻网</option><option>微博热搜</option></select><select id="source" aria-label="媒体"></select><select id="format" aria-label="形式"><option value="">全部形式</option><option>图文</option><option>视频</option><option>图集</option><option>话题</option></select></div></div></div><div><div class="row bar"><h2 id="heading"></h2><b id="count"></b><div class="muted" id="status"></div><select class="push" id="sort" aria-label="排序"><option>最新发布</option><option>报道数优先</option></select><button id="refresh">刷新抓取</button></div><div id="list"></div></div></section>
+<footer id="foot" class="muted">时间按原文发布时间滚动计算。热点指同题关联报道至少 3 条，报道数取聚合链接数与同标题来源数中的较大值。分类与形式由标题和来源推断，仅供选题参考。</footer></main>
+<dialog id="modal"><h2>每日订阅</h2><label>关注的关键词<small>　每行一个，最多 10 个</small><textarea rows="6" maxlength="610" id="words"></textarea></label><div class="row"><span id="timelabel">每天抓取（北京时间）</span><input type="time" id="clock"></div><p id="help" class="muted">保持本地服务运行即可自动更新，关闭网页不影响抓取。当天错过时会在启动后补抓。</p><div class="row"><button id="cancel">取消</button><button class="main push" id="save">保存并刷新</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), demo=location.protocol==='file:', now=()=>Date.now()/1000
+const escapeText=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const hosted=!demo&&location.hostname!=='127.0.0.1'&&location.hostname!=='localhost'
+$('date').textContent=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}).replaceAll('-','.')
+$('toggle').onclick=()=>{let open=document.querySelector('.filters').classList.toggle('expanded');$('toggle').textContent=open?'收起 −':'展开 ＋';$('toggle').setAttribute('aria-expanded',String(open))}
+if(hosted){
+ $('clock').hidden=$('timelabel').hidden=true
+ $('help').textContent='云端定时汇总公开内容。订阅和搜索在最近 7 天的内容库中匹配，订阅词仅保存在本浏览器。'
+ $('refresh').textContent='刷新榜单'
+ $('query').placeholder='搜索近 7 天收录的话题'
+}
+let state={topics:['留学教育','家庭教育'],clock:'08:00',data:{}}, mode=3,q='',hour=24,type='全部',busy=0
+let fav=JSON.parse(localStorage.getItem('pulseFav'+demo)||'{}')
+const cats=['全部','热点','时事新闻','高校政策','最新排行','国内高校动态','海外高校动态','其他高校动态']
+function classify(r){
+ let a=['全部'],t=r.t
+ if(r.n>=3)a.push('热点')
+ if(/排名|榜单|排行|百强|QS\b|软科|泰晤士高等教育/i.test(t))a.push('最新排行')
+ if(/高校|大学|学院|招生|高考|本科|硕士|博士|研究生|港校|留学|雅思|托福|哈佛|牛津|剑桥|清华|北大|复旦|浙大|人大|交大|MIT\b|UCL\b/i.test(t)){
+ if(/政策|招生|新规|调整|录取|通知|简章|申请|学费|改革|扩招|奖学金|签证|规定|办法/.test(t))a.push('高校政策')
+ if(/海外|国外|英国|美国|澳洲|澳大利亚|加拿大|新加坡|马来西亚|新西兰|法国|德国|日韩|日本|韩国|哈佛|牛津|剑桥|耶鲁|斯坦福|麻省理工|MIT\b|UCL\b/i.test(t))a.push('海外高校动态')
+ else if(/我国|国内|教育部|中国|清华|北大|复旦|浙大|交大|人大|港校|香港|澳门|北京|上海|浙江|南京|中山|武汉|广东|江苏|山东|四川|重庆|西安|南开|厦门|深圳|哈尔滨|高考|双一流/.test(t))a.push('国内高校动态')
+ else if(/大学|高校|学院/.test(t))a.push('其他高校动态')
+ }
+ if(a.every(c=>c==='全部'||c==='热点')||/今日|昨日|近日|突发|通报|宣布|回应|启动|举行|开幕|发布/.test(t))a.push('时事新闻')
+ return a
+}
+function buttons(id,label,items,current,fn){
+ $(id).innerHTML='<span>'+label+'</span>'+items.map(x=>'<button class="'+(x===current?'active':'')+'">'+escapeText(x)+'</button>').join('')
+ $(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(items[i]))
+}
+function reset(){field='综合';angle='全部视角';hour=24;type='全部';for(let id of ['platform','source','format','sort'])$(id).selectedIndex=0}
+function topics(){return mode===3?[BOARD]:mode===1?[q]:state.topics}
+const BOARD='教育热点综合榜'
+let field='综合',angle='全部视角',weight=localStorage.getItem('radarWeight')||'均衡',limit=30
+const fields={
+ '留学':/留学|海归|海外.{0,5}(大学生|学生|读书|求学|高校|大学)|国外.{0,5}(大学生|读书|求学|高校|大学)|交换生|国际生|国际学校|港校|海外升学|名校申请|雅思|托福|哈佛|剑桥大学|牛津大学|斯坦福/,
+ '升学':/升学|小升初|中考|高考|考研|考博|保研|推免|复读|录取|择校|志愿填报|招生|入学|报考|分数线|艺考|考生|上岸|高三|初三|名校申请|申研|转学|直升|专升本/,
+ '教育':/教育|大学|高校|学院|毕业生|学生|学霸|家长|辅导员|学校|校园|老师|教师|补课|班主任|幼儿园|育儿|亲子|高中|初中|小学|中学|作业|同学|宿舍|研学|师生|硕士|博士|青春期|未成年|学费|校长|研究生|孩子.{0,6}(手机|上学|学习|成绩|考试|厌学)/,
+ '英语':/英语|英文|雅思|托福|四六级|英专|外教|外语|英译|中译英|学英语|IELTS|TOEFL|English|CET[- ]?[46]/i
+}
+function label(r){
+ let tags=Object.keys(fields).filter(x=>fields[x].test(r.t))
+ let life=/摆摊|打工|月入|年薪|兼职|副业|创业|外卖|摊主|租房|合租|生活费|宿舍|食堂|实习|求职|找工作|就业|职场|走红|爆火|逆袭|吐槽|晒出|自述|讲述|回应|经历|被骗|辞职|直播|卖货|卖煎饼|导游|口语|聊天|吵架|冲突|手机|焦虑|陪读|陪写|鸡娃|霸凌|辍学|退学|休学|Vlog/i.test(r.t)
+ let policy=/政策|新规|通知|简章|办法|教育部|规定|方案|发布|调整|排名|榜单|改革|扩招/.test(r.t)
+ return {tags,lens:life?'人物生活':policy?'政策资讯':'校园社会'}
+}
+function ranking(items){
+ let result=[]
+ for(let r of items){
+  let {tags,lens}=label(r)
+  if(!tags.length||field!=='综合'&&!tags.includes(field)||angle!=='全部视角'&&angle!==lens)continue
+  let age=Math.max(0,(now()-r.d)/3600)
+  let score=30*Math.pow(.5,age/24)+Math.min(24,12*(r.ps.size-1))+Math.min(28,7*Math.log2(r.n))+(r.ps.has('微博热搜')?14:0)+(lens==='人物生活'?({'均衡':12,'故事优先':35,'传播优先':0}[weight]||0):0)
+  result.push({...r,tags,lens,score})
+ }
+ return result.sort((a,b)=>b.score-a.score||b.d-a.d).slice(0,limit)
+}
+function boardUI(){
+ $('board').hidden=mode!==3
+ $('types').style.display=mode===3?'none':''
+ $('sort').hidden=mode===3
+ $('foot').hidden=mode===3
+ if(mode!==3)return
+ buttons('fields','关注领域',['综合',...Object.keys(fields)],field,x=>{field=x;render()})
+ buttons('angles','选题视角',['全部视角','人物生活','校园社会','政策资讯'],angle,x=>{angle=x;render()})
+ $('weight').value=weight;$('limit').value=String(limit)
+}
+function badge(r){
+ let src=[...r.ps].join('、')
+ return '<div class="meta"><span class="pill hot">'+r.lens+'</span><span class="pill">'+r.tags.join(' · ')+'</span>'+escapeText(src)+(r.ps.size>1?' · '+r.ps.size+' 平台收录':'')+(r.n>1?' · 约 '+r.n+' 条关联报道':'')+'</div>'
+}
+function refs(r){
+ if(demo||r.links.length<2)return ''
+ return '<details><summary>查看同题来源（'+r.links.length+'）</summary>'+r.links.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(x.u)+'">'+escapeText(x.p+' · '+x.s)+'</a>').join('')+'</details>'
+}
+$('weight').onchange=e=>{weight=e.target.value;localStorage.setItem('radarWeight',weight);render()}
+$('limit').onchange=e=>{limit=+e.target.value;render()}
+function render(){
+ boardUI()
+ $('list').className=mode===3?'ranked':''
+ $('schedule').textContent=hosted?'云端定时更新 · 北京时间': '每天 '+state.clock+' 更新 · 北京时间'
+ buttons('quick','快速搜索',[...new Set([...state.topics,'运动','高校动态'])],null,search)
+ $('heading').textContent=['每日订阅','搜索结果','我的收藏','教育热榜'][mode]
+ let tabs=['每日订阅','搜索结果','我的收藏','教育热榜']
+ buttons('tabs','',tabs,tabs[mode],x=>{mode=tabs.indexOf(x);reset();if(mode===1&&!q)$('query').focus();render();if((mode===0||mode===3)&&topics().some(k=>!state.data[k]))refresh()})
+ $('tabs').firstChild.remove()
+ buttons('hours','时间范围',['24小时内','48小时内','72小时内','7天内'],hour===168?'7天内':hour+'小时内',x=>{hour=x==='7天内'?168:parseInt(x);render()})
+ buttons('types','内容分类',cats,type,x=>{type=x;render()})
+ let data=topics().map(k=>state.data[k]).filter(Boolean),bad=[...new Set(data.flatMap(d=>d.bad))],at=Math.max(0,...data.map(d=>d.at))
+ $('note').textContent=demo?'离线演示 · 以下为虚构样例。请双击“启动热点雷达.command”进入联网版。':mode===2?'收藏保存在当前浏览器，仍受时间筛选限制。':bad.length?'部分或全部请求失败（'+bad.join('、')+'），仅显示已获取的内容。':''
+ $('status').textContent=(mode===3?'跨平台汇总':mode===0?'订阅 · '+state.topics.join(' / '):mode===1?'搜索 · '+(q||'请输入关键词'):'本机收藏')+(busy?'　正在抓取…':at&&mode!==2?'　最近成功更新 '+new Date(at*1000).toLocaleString('zh-CN'):'')
+ $('extra').innerHTML=mode===1&&q?'<small>站外继续搜</small>'+[['百度资讯','https://www.baidu.com/s?tn=news&word='],['微博','https://s.weibo.com/weibo?q='],['微信文章','https://weixin.sogou.com/weixin?type=2&query='],['小红书','https://www.xiaohongshu.com/search_result?keyword='],['抖音','https://www.douyin.com/search/']].map(([name,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+encodeURIComponent(q)+'">'+name+'</a>').join(''):''
+ if(hosted&&mode===3&&!busy)$('status').textContent=at?'更新于 '+new Date(at*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'等待首次抓取'
+ if(hosted&&mode===1)$('refresh').textContent='刷新结果'
+ else if(hosted)$('refresh').textContent='刷新数据'
+ let rows=mode===2?Object.values(fav):data.flatMap(d=>d.rows)
+ rows=rows.filter(r=>Math.floor(now())-r.d<=3600*hour&&now()>=r.d&&(!$('platform').value||$('platform').value===r.p))
+ let old=$('source').value
+ $('source').replaceChildren(new Option('全部媒体',''),...[...new Set(rows.map(r=>r.s))].sort().map(x=>new Option(x,x)))
+ $('source').value=rows.some(r=>r.s===old)?old:''
+ let map=new Map()
+ for(let r of rows){
+ if(($('source').value&&r.s!==$('source').value)||($('format').value&&r.f!==$('format').value))continue
+ let key=r.t.toLowerCase().replace(/[\s，。！？、：“”《》|_-]/g,'')
+ if(!map.has(key))map.set(key,{...r,ss:new Set(),ps:new Set(),links:[]})
+ let v=map.get(key);if(r.d>v.d)map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
+ }
+ rows=mode===3?ranking([...map.values()]):[...map.values()].filter(r=>classify(r).includes(type)).sort((a,b)=>($('sort').selectedIndex&&b.n-a.n)||b.d-a.d)
+ $('count').textContent=rows.length
+ $('refresh').disabled=!!busy||mode===2||!topics()[0]
+ $('list').innerHTML=rows.map((r,i)=>'<article><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><a '+(demo?'':'target="_blank" rel="noopener noreferrer" href="'+escapeText(r.u)+'"')+'>'+escapeText(r.t)+'</a>'+(mode===3?badge(r):'')+'<div class="meta">'+(mode===3?'':r.n>=3?'<span class="pill hot">'+r.n+' 条关联报道</span>':'')+(mode===3?'':'<span class="pill">'+(classify(r).slice(1).filter(x=>x!=='热点'&&x!=='时事新闻').join(' · ')||'时事新闻')+'</span>')+escapeText([...new Set([r.s,mode===3?r.s:r.p,r.f])].join(' · '))+'<time>'+(r.p==='微博热搜'?'上榜 ':'')+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</time></div>'+(mode===3?refs(r):'')+'</div><button aria-label="收藏或取消收藏" class="push fav '+(fav[r.u]?'on':'')+'">'+(fav[r.u]?'★':'☆')+'</button></article>').join('')||'<div id="empty">'+(busy?'正在同步新闻源…':mode===1&&!q?'在顶部输入关键词开始搜索':bad.length&&mode!==2&&!at?'未能获取新闻，请检查网络并刷新':'当前条件下暂无内容，试试放宽时间或切换分类')+'</div>'
+ document.querySelectorAll('.fav').forEach((b,i)=>b.onclick=()=>{let r=rows[i];if(fav[r.u])delete fav[r.u];else fav[r.u]=r;localStorage.setItem('pulseFav'+demo,JSON.stringify(fav));render()})
+}
+const samples=[['留学教育','英国多所大学调整秋季入学申请时间',2,7],['家庭教育','孩子的第一部手机，家长该和孩子商量哪些规则？',3,5],['留学教育','新一期世界大学排名发布，亚洲高校表现如何',5,4],['家庭教育','亲子共读活动走进社区图书馆',9,1],['留学教育','浙江多所高校发布国际交流项目招生简章',13,2],['运动','城市马拉松开启报名，新增家庭跑项目',2,8],['运动','篮球联赛决赛集锦',32,4],['家庭教育','青少年心理健康公开课开讲',37,3],['留学教育','香港高校举办本科招生开放日',60,1],['热榜','海外大学生在国外摆摊，称月入十万元',1,8],['热榜','海外大学生在国外摆摊，称月入十万元',2,3],['热榜','夜市摊主用英语和外国游客聊天，意外走红',2,6],['热榜','高三学生放弃保送后，家长为何支持他的决定？',3,4],['热榜','大学宿舍变成创业工作室，毕业后他们还会继续吗？',5,2],['热榜','中考招生方案发布，志愿填报有哪些变化？',7,3],['热榜','老师把英语口语课搬进菜市场',10,2],['热榜','留学生晒出一个月生活费，房租占了一半',30,4]]
+let pool=[],cached=null
+function match(k){
+ if(k===BOARD)return pool
+ let re={'留学教育':fields['留学'],'家庭教育':/家长|家庭教育|亲子|青春期|孩子|父母|育儿|儿童心理|陪读/,'运动':/运动|体育|马拉松|网球|篮球|足球|乒乓球|羽毛球|跑步|奥运/,'高校动态':/大学|学院|高校|招生/}[k]
+ return pool.filter(r=>re instanceof RegExp?re.test(r.t):r.t.toLowerCase().includes(k.toLowerCase()))
+}
+async function load(){
+ if(hosted){
+   if(!cached||now()-cached>300){
+    let res=await fetch('./feed.json',{cache:'no-store'})
+    if(!res.ok)throw Error()
+    let data=await res.json()
+    pool=data.rows.filter(x=>/^https?:\/\//i.test(x.u))
+    state.at=data.at;state.bad=data.bad;cached=now()
+   }
+   state.topics=JSON.parse(localStorage.getItem('pulseSubscriptions')||'null')||state.topics
+   state.data=Object.create(null)
+   for(let k of new Set([BOARD,...state.topics,q].filter(Boolean)))state.data[k]={rows:match(k),at:state.at,bad:state.bad}
+   render();return
+ }
+ if(!demo){let res=await fetch('/state');if(!res.ok)throw Error();state=await res.json()}
+ render()
+}
+async function post(path,topics,clock){
+ if(hosted){
+ if(path==='save')localStorage.setItem('pulseSubscriptions',JSON.stringify(topics))
+ return
+ }
+ if(demo){
+ if(path==='save'){state.topics=topics;state.clock=clock}
+ for(let k of topics)state.data[k]={at:0,bad:[],rows:samples.map(([tag,t,h,n],i)=>({tag,t,d:now()-3600*h,n,u:'sample'+i,s:'示例媒体 '+(i%3+1),p:i===11?'微博热搜':['Google 新闻','必应新闻','中国新闻网'][i%3],f:i===11?'话题':i===6?'视频':['图文','视频','图集'][i%3]})).filter(r=>k===BOARD||r.tag===k||r.t.includes(k)||k==='高校动态'&&r.tag==='留学教育')}
+ return
+ }
+ let res=await fetch('/'+path,{method:'POST',headers:{'X-Pulse':'1','Content-Type':'application/json'},body:JSON.stringify({topics,clock})});if(!res.ok)throw Error()
+}
+async function refresh(){
+ busy++;render()
+ try{await post('search',topics());await load()}catch{alert(hosted?'内容库暂时无法更新，请稍后重试。':'无法连接本地服务，请重新启动热点雷达。')}finally{busy--;render()}
+}
+function search(x){q=x.trim();$('query').value=q;mode=q?1:0;reset();refresh()}
+$('form').onsubmit=e=>{e.preventDefault();search($('query').value)}
+$('settings').onclick=()=>{$('words').value=state.topics.join('\n');$('clock').value=state.clock;$('modal').showModal()}
+$('cancel').onclick=()=>$('modal').close()
+$('save').onclick=async()=>{
+ let a=[...new Set($('words').value.split('\n').map(x=>x.trim()).filter(Boolean))]
+ if(!a.length||a.length>10||a.some(x=>x.length>60)||!$('clock').value)return alert('请设置时间和 1 至 10 个关键词，每个不超过 60 字。')
+ try{await post('save',a,$('clock').value);$('modal').close();mode=0;reset();await load();refresh()}catch{alert('保存失败，请检查本地服务。')}
+}
+$('reset').onclick=()=>{reset();render()}
+$('refresh').onclick=()=>{cached=null;refresh()}
+for(let id of ['platform','source','format','sort'])$(id).onchange=render
+load().then(()=>{if(!hosted&&topics().some(k=>!state.data[k]||now()-state.data[k].at>3600))refresh()}).catch(()=>$('note').textContent=hosted?'内容库尚未就绪，请稍后刷新。':'服务未连接，请重新启动。')
+setInterval(()=>{if(!busy&&!document.hidden)load().catch(()=>{$('note').textContent=hosted?'内容库暂时不可用':'本地服务已断开'})},60000)
+</script></html>

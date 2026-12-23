@@ -16,10 +16,10 @@ article{display:grid;grid-template-columns:clamp(54px,6.2vw,105px) minmax(0,1fr)
 #extra{display:flex;gap:5px 7px;flex-wrap:wrap;padding:0 0 15px}#extra button,#scope button{padding:6px 9px;border:1px solid var(--line);font-size:14px}#extra .active{background:#151515;color:white;border-color:#151515}#extra small{color:inherit;opacity:.78;font-size:12px}#scope:empty{display:none}#scope{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:15px;overflow-wrap:anywhere}#scope button{flex:none}#scope b{min-width:0}.brief{font-size:15px;color:#555;margin:7px 0;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.metrics{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px;color:#666}.metrics b{color:#bf260d}#format{grid-column:1/-1}.tags{gap:6px 12px}.bar #status{min-width:0}.bar button{white-space:nowrap}.bar select{flex-shrink:0}.filters .sources #source{grid-row:2}.hero .tags span{display:none}#sort{max-width:125px}
 @media(max-width:780px){#extra{flex-wrap:nowrap;overflow-x:auto}#extra button{flex:none}.tags{justify-content:flex-start;gap:6px 11px}.tags button{font-size:13px}#sort{width:105px}.bar h2{font-size:20px}#scope{flex-wrap:wrap}.hero .rings{height:88px}.hero form{position:relative}.brief{-webkit-line-clamp:3}}
 .subs:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:15px}.subs span{font-size:14px;font-weight:650;margin-right:10px}.subs button{padding:5px 9px}.subs .active{background:var(--ink);color:white}#extra button:nth-child(2):not(.active){border-color:#222}#extra{scrollbar-width:thin}
-</style>
+#channel:not(:empty){font-size:14px;padding:9px 0 12px;border-top:1px solid var(--line);line-height:1.8;margin-bottom:6px;color:#454545}#channel strong{color:#151515}#channel em{color:#bf260d;font-style:normal}.brief:empty{display:none}</style>
 <header class="wrap top"><div class="brand"><i class="mark"></i>Pulse Radar</div><span id="date"></span><div class="push"></div><small id="schedule"></small><button id="settings">订阅设置</button></header>
 <main class="wrap"><div class="hero"><h1>热点雷达</h1><svg class="rings" aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" stroke="#121211" fill="none"><circle cx="200" cy="100" r="14" stroke-width="5.0"/><circle cx="200" cy="100" r="35" stroke-width="5.9"/><circle cx="200" cy="100" r="56" stroke-width="6.8"/><circle cx="200" cy="100" r="77" stroke-width="7.7"/><circle cx="200" cy="100" r="98" stroke-width="8.6"/><circle cx="200" cy="100" r="119" stroke-width="9.5"/><circle cx="200" cy="100" r="140" stroke-width="10.4"/><circle cx="200" cy="100" r="161" stroke-width="11.3"/><circle cx="200" cy="100" r="182" stroke-width="12.2"/><circle cx="200" cy="100" r="203" stroke-width="13.1"/><circle cx="200" cy="100" r="224" stroke-width="14.0"/></svg><div><form id="form"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" placeholder="搜索行业、事件或关键词" maxlength="60" aria-label="搜索关键词"><button class="main">搜索</button></form><div class="tags" id="quick"></div></div>
-</div><nav id="tabs"></nav><div id="note"></div><div class="row" id="extra" aria-label="按平台筛选"></div><div id="scope"></div><div class="subs" id="subtopics" hidden></div><div class="subs" id="accounts" hidden></div>
+</div><nav id="tabs"></nav><div id="note"></div><div class="row" id="extra" aria-label="按平台筛选"></div><div id="channel"></div><div id="scope"></div><div class="subs" id="subtopics" hidden></div><div class="subs" id="accounts" hidden></div>
 <section><div class="filters"><div class="row filterhead"><b>筛选</b><button id="reset" class="push">重置筛选</button><button id="toggle" aria-expanded="false">展开 ＋</button></div><div id="options"><div id="board" hidden><div class="row head"><span style="grid-column:1/-1">榜单设置</span><select class="push" id="weight" aria-label="榜单偏好"><option>均衡</option><option>故事优先</option><option>传播优先</option></select><select id="limit" aria-label="榜单长度"><option value="10">前 10 条</option><option value="30">前 30 条</option><option value="50">前 50 条</option></select></div>
 <div id="fields" class="row"></div><div id="angles" class="row"></div>
 <details><summary>榜单如何排序？</summary>按发布时间、同标题收录平台数、关联报道数与微博上榜信号综合排序。均衡模式给人物生活类适度加分，故事优先加分更多，传播优先取消故事加分。单一来源也能入榜。分类根据标题推断，含收入的个案需要核实。新闻按发布时间筛选，热榜话题按最近一次收录时间筛选。阅读量优先按原文公开浏览量降序，无阅读数的排在后面。平台热值与视频播放量独立展示。收录平台可能引用同一媒体，关联报道数为估算，非全网热搜排名。</details></div><div id="hours" class="row"></div><div id="types" class="row"></div><div class="row sources"><span>来源与形式</span><select id="source" aria-label="媒体"></select><select id="format" aria-label="形式"><option value="">全部形式</option><option>图文</option><option>视频</option><option>图集</option><option>话题</option></select></div></div></div><div><div class="row bar"><h2 id="heading"></h2><b id="count"></b><div class="muted" id="status"></div><select class="push" id="sort" aria-label="排序"><option>默认排序</option><option>阅读量优先</option><option>最新发布</option><option>报道数优先</option></select><button id="refresh">刷新抓取</button></div><div id="list"></div></div></section>
@@ -121,14 +121,18 @@ function platformUI(rows,bad){
   buttons('accounts','按公众号查看',['全部公众号',...wxNames],wxNames.includes(q)?q:'全部公众号',x=>{platform='微信公众号';search(x==='全部公众号'?'':x)})
   $('accounts').title='按可核实的账号名称匹配，仅含公开索引可见的推送'
  }
+ let health=state.health?.[platform]
+ let stamp=t=>t?new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}):'暂无记录'
+ $('channel').innerHTML=health&&mode!==2?'<strong>'+platform+(platform==='小红书'?'热榜':'文章')+'</strong>　'+(health.ok?'本轮取回 '+health.count+' 条'+(health.fresh===null?'':' · 新增 '+health.fresh+' 条'):'<em>本轮未取得有效更新，保留历史结果</em>')+'　上次成功 '+stamp(health.last)+'　'+(platform==='小红书'?'最新快照 ':'最新文章 ')+stamp(health.latest):''
  const names=[...new Set([...boards,...rows.map(r=>r.p)])]
  const timed=rows.filter(r=>now()-r.d<=3600*hour&&now()>=r.d)
- let count=p=>new Set(timed.filter(r=>!p||r.p===p).map(r=>r.t)).size
+ let count=p=>new Set(timed.filter(r=>!p||r.p===p).map(r=>(r.p==='微信公众号'?r.s+'|':'')+r.t)).size
  $('extra').innerHTML=['',...names].map(p=>'<button aria-pressed="'+(p===platform)+'" class="'+(p===platform?'active':'')+'">'+escapeText(p||'全部平台')+' <small>'+count(p)+'</small></button>').join('')
  $('extra').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(['',...names][i]))
  const missing=platform&&bad.includes(platform)
  if(hosted&&mode!==2)$('note').textContent=missing?platform+' 本轮没有返回新数据，已保留此前收录的内容。':!pool.length?'暂无可用数据，请稍后刷新。':''
- if(hosted&&mode!==2&&platform==='微信公众号')$('note').textContent=wxNames.includes(q)?'仅显示能核实账号名称的公开文章，空结果不代表该账号没有更新。':'公众号来自公开索引，未覆盖微信全部推送。'
+ if(hosted&&mode!==2&&platform==='微信公众号')$('note').textContent=wxNames.includes(q)?'仅显示能核实账号名称的公开文章，空结果不代表该账号没有更新。':'按账号监测公开文章存档，标注“存档”的链接指向文章存档。覆盖范围受来源更新限制。'
+ if(hosted&&mode!==2&&platform==='小红书')$('note').textContent='来自小红书公开热榜快照，按话题去重，不含全站笔记检索。'
  let more=mode===1&&q&&platform
  $('scope').innerHTML=(mode===1?'<b>'+escapeText((platform||'全部平台')+(q?' · “'+q+'”':' · 全部热点'))+'</b>':'')+(more?'<button id="whole">查看'+escapeText(platform)+'全部热点</button>':'')
  if(mode===1&&platform&&timed.some(r=>r.p===platform&&r.rank))$('scope').innerHTML+='<button id="rankOnly">'+(type==='热点'?'显示全部收录':'仅看上榜话题')+'</button>'
@@ -140,9 +144,9 @@ function brief(r){
  if(text.length>6&&text!==r.t)return text
  const segments=r.t.split(/[：？！｜|，]/).map(t=>t.trim()).filter(x=>x.length>=9)
  if(segments.length>1)return '要点 · '+segments.slice(1).join('，')
- if(r.rank)return (r.mentions?'同题线索涉及 '+r.mentions+' 个来源。':'')+r.p+'热榜话题，'+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 在榜。'
+ if(r.rank)return (r.mentions?'同题线索涉及 '+r.mentions+' 个来源。':'')+r.p+'热榜话题，'+new Date(r.d*1000).toLocaleString('zh-CN',r.day?{month:'numeric',day:'numeric',timeZone:'Asia/Shanghai'}:{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 在榜。'
  const focus=[[/学费|奖学金|生活费|租房/,'求学成本与经济负担'],[/录取|招生|报考|择校|升学|高考/,'招生录取与升学选择'],[/就业|应聘|求职|实习|招聘/,'求职与就业'],[/英语|英文|托福|雅思/,'英语学习与语言应用'],[/签证|入境/,'签证与出入境安排'],[/亲子|家长|父母/,'家庭教育与亲子关系'],[/留学|海外大学/,'海外求学与留学生生活'],[/高校|大学|学院/,'高校动态'],[/教育|师生|校园/,'教育与校园生活']].find(([re])=>re.test(r.t))
- return (focus?'报道涉及'+focus[1]+'。':'')+r.s+' · '+r.f+'，'+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 发布。'
+ return (focus?'报道涉及'+focus[1]+'。':'')+r.s+' · '+r.f+'，'+new Date(r.d*1000).toLocaleString('zh-CN',r.day?{month:'numeric',day:'numeric',timeZone:'Asia/Shanghai'}:{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 发布。'
 }
 const reads=r=>Number.isSafeInteger(r.views)&&r.views>=0?r.views:-1
 function metrics(r){
@@ -151,7 +155,7 @@ function metrics(r){
  if(reads(r)<0&&!r.rank&&!r.heat&&!Number.isSafeInteger(r.plays)){
    const minutes=Math.max(0,Math.floor((now()-r.d)/60))
    const age=minutes<1?'刚刚':minutes<60?minutes+' 分钟前':minutes<1440?Math.floor(minutes/60)+' 小时前':Math.floor(minutes/1440)+' 天前'
-   fallback='<b>'+(r.mentions>1?r.mentions+' 个同题来源':r.n>1?'约 '+r.n+' 条关联报道':r.ps.size>1?r.ps.size+' 个平台收录':age+(r.p==='微博'?'上榜':'发布'))+'</b>'
+   fallback='<b>'+(r.mentions>1?r.mentions+' 个同题来源':r.n>1?'约 '+r.n+' 条关联报道':r.ps.size>1?r.ps.size+' 个平台收录':r.day?'按发布日期收录':age+(r.p==='微博'?'上榜':'发布'))+'</b>'
  }
  return '<div class="brief">'+escapeText(brief(r))+'</div><div class="metrics">'+fallback+(reads(r)>=0?'<b>热度 '+fmt(r.views)+' 阅读</b>':'')+(Number.isSafeInteger(r.plays)?'<b>播放 '+fmt(r.plays)+'</b>':'')+(r.rank?'<b>'+escapeText(r.p)+'榜 #'+Number(r.rank)+'</b>':'')+(r.heat>0?'<span>平台热值 '+fmt(Number(r.heat))+'</span>':'')+'</div>'
 }
@@ -195,14 +199,14 @@ function render(){
  let map=new Map()
  for(let r of rows){
  if(($('source').value&&r.s!==$('source').value)||($('format').value&&r.f!==$('format').value))continue
- let key=r.t.toLowerCase().replace(/[\s，。！？、：“”《》|_-]/g,'')
+ let key=(r.p==='微信公众号'?r.s+'|':'')+r.t.toLowerCase().replace(/[\s，。！？、：“”《》|_-]/g,'')
  if(!map.has(key))map.set(key,{...r,ss:new Set(),ps:new Set(),links:[]})
  let v=map.get(key);const info=[r.summary,v.summary].filter(Boolean).sort((a,b)=>b.length-a.length)[0];if(reads(r)>reads(v)||reads(r)===reads(v)&&((r.rank&&!v.rank)||!!r.rank===!!v.rank&&r.d>v.d))map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});if(info)v.summary=info;v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
  }
  rows=mode===3?ranking([...map.values()]):[...map.values()].filter(r=>mode===1&&platform&&type==='热点'?r.rank:classify(r).includes(type)).sort(compare)
  $('count').textContent=rows.length
  $('refresh').disabled=!!busy||mode===2||!topics()[0]
- $('list').innerHTML=rows.map((r,i)=>'<article><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><a '+(demo?'':'target="_blank" rel="noopener noreferrer" href="'+escapeText(r.u)+'"')+'>'+escapeText(r.t)+'</a>'+metrics(r)+(mode===3?badge(r):'')+'<div class="meta">'+(mode===3||reads(r)<0?'':r.n>=3?'<span class="pill hot">'+r.n+' 条关联报道</span>':'')+(mode===3?'':'<span class="pill">'+(classify(r).slice(1).filter(x=>x!=='热点'&&x!=='时事新闻').join(' · ')||'时事新闻')+'</span>')+escapeText([...new Set([r.s,mode===3?r.s:r.p,r.f])].join(' · '))+'<time>'+(r.rank?'收录 ':r.p==='微博'?'上榜 ':'')+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</time></div>'+(mode===3?refs(r):'')+'</div><button aria-label="收藏或取消收藏" class="push fav '+(fav[r.u]?'on':'')+'">'+(fav[r.u]?'★':'☆')+'</button></article>').join('')||'<div id="empty">'+(busy?'正在同步新闻源…':platform?'当前平台暂无匹配内容，可调整关键词或扩大时间范围。':bad.length&&mode!==2&&!at?'未能获取新闻，请检查网络并刷新':'当前条件下暂无内容，试试放宽时间或切换分类')+'</div>'
+ $('list').innerHTML=rows.map((r,i)=>'<article><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><a '+(demo?'':'target="_blank" rel="noopener noreferrer" href="'+escapeText(r.u)+'"')+'>'+escapeText(r.t)+'</a>'+metrics(r)+(mode===3?badge(r):'')+'<div class="meta">'+(mode===3||reads(r)<0?'':r.n>=3?'<span class="pill hot">'+r.n+' 条关联报道</span>':'')+(mode===3?'':'<span class="pill">'+(classify(r).slice(1).filter(x=>x!=='热点'&&x!=='时事新闻').join(' · ')||'时事新闻')+'</span>')+escapeText([...new Set([r.s,mode===3?r.s:r.p,r.via||r.f])].join(' · '))+'<time>'+(r.rank?'收录 ':r.p==='微博'?'上榜 ':'')+new Date(r.d*1000).toLocaleString('zh-CN',r.day?{month:'numeric',day:'numeric',timeZone:'Asia/Shanghai'}:{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</time></div>'+(mode===3?refs(r):'')+'</div><button aria-label="收藏或取消收藏" class="push fav '+(fav[r.u]?'on':'')+'">'+(fav[r.u]?'★':'☆')+'</button></article>').join('')||'<div id="empty">'+(busy?'正在同步新闻源…':platform?'当前平台暂无匹配内容，可调整关键词或扩大时间范围。':bad.length&&mode!==2&&!at?'未能获取新闻，请检查网络并刷新':'当前条件下暂无内容，试试放宽时间或切换分类')+'</div>'
  document.querySelectorAll('.fav').forEach((b,i)=>b.onclick=()=>{let r=rows[i];if(fav[r.u])delete fav[r.u];else fav[r.u]=r;localStorage.setItem('pulseFav'+demo,JSON.stringify(fav));render()})
 }
 const samples=[['留学教育','英国多所大学调整秋季入学申请时间',2,7],['家庭教育','孩子的第一部手机，家长该和孩子商量哪些规则？',3,5],['留学教育','新一期世界大学排名发布，亚洲高校表现如何',5,4],['家庭教育','亲子共读活动走进社区图书馆',9,1],['留学教育','浙江多所高校发布国际交流项目招生简章',13,2],['运动','城市马拉松开启报名，新增家庭跑项目',2,8],['运动','篮球联赛决赛集锦',32,4],['家庭教育','青少年心理健康公开课开讲',37,3],['留学教育','香港高校举办本科招生开放日',60,1],['热榜','海外大学生在国外摆摊，称月入十万元',1,8],['热榜','海外大学生在国外摆摊，称月入十万元',2,3],['热榜','夜市摊主用英语和外国游客聊天，意外走红',2,6],['热榜','高三学生放弃保送后，家长为何支持他的决定？',3,4],['热榜','大学宿舍变成创业工作室，毕业后他们还会继续吗？',5,2],['热榜','中考招生方案发布，志愿填报有哪些变化？',7,3],['热榜','老师把英语口语课搬进菜市场',10,2],['热榜','留学生晒出一个月生活费，房租占了一半',30,4]]
@@ -245,7 +249,7 @@ async function load(){
     if(!res.ok)throw Error()
     let data=await res.json()
     pool=data.rows.filter(x=>/^https?:\/\//i.test(x.u))
-    state.at=data.at;state.bad=data.bad;cached=now()
+    state.health=data.health||{};state.at=data.at;state.bad=data.bad;cached=now()
    }
    state.topics=JSON.parse(localStorage.getItem('pulseSubscriptions')||'null')||state.topics
    state.data=Object.create(null)

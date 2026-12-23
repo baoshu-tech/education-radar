@@ -1,3 +1,4 @@
+import channels
 import pulse, json, time, shutil, os, tempfile, re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ sources={
  '哔哩哔哩':('bili','bilibili.com'), '今日头条':('toutiao','toutiao.com')}
 def read(url):
     with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EducationRadar/2.0)'}),timeout=10) as f:
-        return f.read(5000000)
+        return f.read(20000000)
 def archive():
     result={}
     for url in ['https://solarhell.github.io/hot-search-crawler/latest.json','https://raw.githubusercontent.com/solarhell/hot-search-crawler/HEAD/data/latest-hourly.json']:
@@ -179,11 +180,6 @@ HK_CN=[
 HK_TW=['香港','香港教育 OR 教育局 OR 港校 OR 港大 OR 中大 OR 科大 OR 城大 OR 浸大 OR 教大 OR 理大 OR 嶺大',
  '升中 OR 升小 OR 派位 OR 文憑試 OR DSE OR 直資 OR 插班 OR 幼稚園 OR 小一 OR 中一 OR 叩門 OR 學額 OR 校網',
  '香港大學 OR 香港中文大學 OR 香港科技大學 OR 香港理工大學 OR 香港城市大學 OR 香港教育大學 OR 香港浸會大學 OR 嶺南大學']
-WECHAT=['香港','香港教育','香港升学 OR 香港中小学 OR 香港插班 OR 香港学校 OR 港宝 OR 香港身份',
- '香港大学 OR 港大 OR 港校 OR 香港留学 OR 港八大 OR 港八 OR 港三 OR DSE',
- '港中文 OR 港科大 OR 港城大 OR 港理工 OR 港浸会 OR 港教大 OR 岭南大学',
- '留学','家庭教育 OR 亲子 OR 家长','升学 OR 高考 OR 考研','雅思 OR 英语 OR 托福','国际教育 OR 国际学校 OR 留学生',
- '"谷雨星球"','"留学杂志"','"我在香港大学读最热门专业"']
 def hkfeed(job):
     phrase,locale,wx=job
     hk=locale=='HK'
@@ -197,12 +193,7 @@ def hkfeed(job):
             e=it.find('source')
             if e is not None:sources[it.findtext('link')]=urlsplit(e.get('url','')).hostname
         for r in pulse.parse(xml,'Google 新闻'):
-            if sources.get(r['u'])=='mp.weixin.qq.com':
-                r['p']=WX
-                r['s']=r['s'] if r['s'] not in ('微信公众平台','mp.weixin.qq.com','微信') else WX
-            elif wx:continue
-            if any(x in phrase for x in focus) or '我在香港大学' in phrase:
-                print('Account search',phrase,r['t'][:70],r['s'])
+            if sources.get(r['u'])=='mp.weixin.qq.com':continue
             out.append(r)
     except Exception as ex:print('HK RSS',locale,type(ex).__name__)
     return out
@@ -228,7 +219,7 @@ def sogou(term):
     except Exception as ex:print('Weixin index',term,type(ex).__name__)
     return out
 def dedicated():
-    jobs=[(x,'CN',False) for x in HK_CN]+[(x,'HK',False) for x in HK_TW]+[(x,'CN',True) for x in WECHAT]+[(x,'HK',True) for x in ('香港','港大 OR 港校 OR 香港教育 OR 升学 OR DSE')]
+    jobs=[(x,'CN',False) for x in HK_CN]+[(x,'HK',False) for x in HK_TW]
     with ThreadPoolExecutor(4) as workers:
         batches=list(workers.map(hkfeed,jobs))
     for k in [*focus,'香港教育','香港中小学','港八大']:
@@ -242,7 +233,7 @@ def build():
     with ThreadPoolExecutor(5) as workers:
         topics=dict(zip(sources,workers.map(hot,sources)))
         domains={k:v[1] for k,v in sources.items() if k not in ('百度','微博')}
-        domains['微信公众号']='mp.weixin.qq.com'
+
         indexed_rows=list(workers.map(indexed,domains.items()))
     with ThreadPoolExecutor(3) as workers:
         list(workers.map(pulse.update,[pulse.BOARD,'家庭教育','运动','留学教育','高校动态']))
@@ -250,12 +241,16 @@ def build():
     rows={}
     def add(r):
         if re.search(r'(的主页|个人主页|个人空间|个人资料|的抖音号|的抖音主页|抖音用户主页|的全部作品|的个人中心)(?:[ _|·-].*)?$',r['t'].strip()):return
+        if re.search('微信小程序|微信小程式|微信公众平台$|微信公眾平台$',r['t']):return
+        if r['p']==WX and urlsplit(r['u']).hostname not in ('freewechat.com','mp.weixin.qq.com','weixin.sogou.com'):return
+        if r['p']==WX and (r['s'] in ('微信公众号','微信公众平台','mp.weixin.qq.com') or len(r['t'])<3):return
         if r['p']=='微博热搜':r['p']='微博'
-        key=(r['p'],r['t'] if r.get('rank') or r['p']==WX else r['u'])
+        key=(r['p'],channels.key(r) if r.get('rank') or r['p']==WX else r['u'])
         if urlsplit(r['u']).scheme in ('http','https') and 0<=time.time()-r['d']<604800:rows.setdefault(key,r)
     for r in extras():add(r)
     for group in dedicated()+list(topics.values())+indexed_rows:
         for r in group:add(r)
+    for r in channels.fetch(read):add(r)
     for group,d in data.items():
         for r in d['rows']:add(r)
     old={}
@@ -269,9 +264,10 @@ def build():
     print('Current',current)
     print('Ranked',{k:len(v) for k,v in topics.items()})
     at=int(time.time()) if rows else old.get('at',0)
+    health=channels.stats(rows.values(),old)
     for r in old.get('rows',[]):add(r)
     print('WeChat verified',[(name,sum(r['p']==WX and name in r['s'] for r in rows.values())) for name in focus])
-    feed=dict(at=at,bad=[p for p,n in current.items() if not n],current=current,rows=sorted(rows.values(),key=lambda r:-r['d'])[:11000])
+    feed=dict(health=health,at=at,bad=[p for p,n in current.items() if not n],current=current,rows=sorted(rows.values(),key=lambda r:-r['d'])[:11000])
     describe(feed['rows'])
     (dest/'feed.json').write_text(json.dumps(feed,ensure_ascii=False))
     print('Articles',len(feed['rows']),'with views',sum('views' in x for x in feed['rows']),'with summary',sum(bool(x.get('summary')) for x in feed['rows']))

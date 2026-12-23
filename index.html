@@ -22,7 +22,7 @@ article{display:grid;grid-template-columns:clamp(54px,6.2vw,105px) minmax(0,1fr)
 <section><div class="filters"><div class="row filterhead"><b>筛选</b><button id="reset" class="push">重置筛选</button><button id="toggle" aria-expanded="false">展开 ＋</button></div><div id="options"><div id="board" hidden><div class="row head"><span style="grid-column:1/-1">榜单设置</span><select class="push" id="weight" aria-label="榜单偏好"><option>均衡</option><option>故事优先</option><option>传播优先</option></select><select id="limit" aria-label="榜单长度"><option value="10">前 10 条</option><option value="30">前 30 条</option><option value="50">前 50 条</option></select></div>
 <div id="fields" class="row"></div><div id="angles" class="row"></div>
 <details><summary>榜单如何排序？</summary>按发布时间、同标题收录平台数、关联报道数与微博上榜信号综合排序。均衡模式给人物生活类适度加分，故事优先加分更多，传播优先取消故事加分。单一来源也能入榜。分类根据标题推断，含收入的个案需要核实。新闻按发布时间筛选，热榜话题按最近一次收录时间筛选。阅读量优先按原文公开浏览量降序，无阅读数的排在后面。平台热值与视频播放量独立展示。收录平台可能引用同一媒体，关联报道数为估算，非全网热搜排名。</details></div><div id="hours" class="row"></div><div id="types" class="row"></div><div class="row sources"><span>来源与形式</span><select id="source" aria-label="媒体"></select><select id="format" aria-label="形式"><option value="">全部形式</option><option>图文</option><option>视频</option><option>图集</option><option>话题</option></select></div></div></div><div><div class="row bar"><h2 id="heading"></h2><b id="count"></b><div class="muted" id="status"></div><select class="push" id="sort" aria-label="排序"><option>默认排序</option><option>阅读量优先</option><option>最新发布</option><option>报道数优先</option></select><button id="refresh">刷新抓取</button></div><div id="list"></div></div></section>
-<footer id="foot" class="muted">新闻按发布时间、热榜话题按最近收录时间筛选。热度取原文公开浏览量，平台热值与播放量单独显示。热点指平台上榜话题或同题关联报道至少 3 条，报道数取聚合链接数与同标题来源数中的较大值。分类与形式由标题和来源推断，仅供选题参考。</footer></main>
+<footer id="foot" class="muted">新闻按发布时间、热榜话题按最近收录时间筛选。热榜数据含 solarhell/hot-search-crawler 公开快照。热度取原文公开浏览量，平台热值与播放量单独显示。热点指平台上榜话题或同题关联报道至少 3 条，报道数取聚合链接数与同标题来源数中的较大值。分类与形式由标题和来源推断，仅供选题参考。</footer></main>
 <dialog id="modal"><h2>每日订阅</h2><label>关注的关键词<small>　每行一个，最多 10 个</small><textarea rows="6" maxlength="610" id="words"></textarea></label><div class="row"><span id="timelabel">每天抓取（北京时间）</span><input type="time" id="clock"></div><p id="help" class="muted">保持本地服务运行即可自动更新，关闭网页不影响抓取。当天错过时会在启动后补抓。</p><div class="row"><button id="cancel">取消</button><button class="main push" id="save">保存并刷新</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id), demo=location.protocol==='file:', now=()=>Date.now()/1000
@@ -122,12 +122,16 @@ function platformUI(rows,bad){
  if(hosted&&mode!==2)$('note').textContent=missing?platform+' 本轮没有返回新数据，已保留此前收录的内容。':!pool.length?'暂无可用数据，请稍后刷新。':''
  let more=mode===1&&q&&platform
  $('scope').innerHTML=(mode===1?'<b>'+escapeText((platform||'全部平台')+(q?' · “'+q+'”':' · 全部热点'))+'</b>':'')+(more?'<button id="whole">查看'+escapeText(platform)+'全部热点</button>':'')
+ if(mode===1&&platform&&timed.some(r=>r.p===platform&&r.rank))$('scope').innerHTML+='<button id="rankOnly">'+(type==='热点'?'显示全部收录':'仅看上榜话题')+'</button>'
+ if(mode===1&&platform&&timed.some(r=>r.p===platform&&r.rank))$('rankOnly').onclick=()=>{type=type==='热点'?'全部':'热点';render()}
  if(more)$('whole').onclick=()=>choose(platform,true)
 }
 function brief(r){
  const text=(r.summary||'').replace(/\s+/g,' ').trim()
  if(text.length>6&&text!==r.t)return text
- if(r.rank)return r.p+'热榜第 '+r.rank+' 位，本站于 '+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 收录该话题。'
+ const segments=r.t.split(/[：？！｜|，]/).map(t=>t.trim()).filter(x=>x.length>=9)
+ if(segments.length>1)return '要点 · '+segments.slice(1).join('，')
+ if(r.rank)return (r.mentions?'同题线索涉及 '+r.mentions+' 个来源。':'')+r.p+'热榜话题，'+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 在榜。'
  const focus=[[/学费|奖学金|生活费|租房/,'求学成本与经济负担'],[/录取|招生|报考|择校|升学|高考/,'招生录取与升学选择'],[/就业|应聘|求职|实习|招聘/,'求职与就业'],[/英语|英文|托福|雅思/,'英语学习与语言应用'],[/签证|入境/,'签证与出入境安排'],[/亲子|家长|父母/,'家庭教育与亲子关系'],[/留学|海外大学/,'海外求学与留学生生活'],[/高校|大学|学院/,'高校动态'],[/教育|师生|校园/,'教育与校园生活']].find(([re])=>re.test(r.t))
  return (focus?'报道涉及'+focus[1]+'。':'')+r.s+' · '+r.f+'，'+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 发布。'
 }
@@ -138,7 +142,7 @@ function metrics(r){
  if(reads(r)<0&&!r.rank&&!r.heat&&!Number.isSafeInteger(r.plays)){
    const minutes=Math.max(0,Math.floor((now()-r.d)/60))
    const age=minutes<1?'刚刚':minutes<60?minutes+' 分钟前':minutes<1440?Math.floor(minutes/60)+' 小时前':Math.floor(minutes/1440)+' 天前'
-   fallback='<b>'+(r.n>1?'约 '+r.n+' 条关联报道':r.ps.size>1?r.ps.size+' 个平台收录':age+(r.p==='微博'?'上榜':'发布'))+'</b>'
+   fallback='<b>'+(r.mentions>1?r.mentions+' 个同题来源':r.n>1?'约 '+r.n+' 条关联报道':r.ps.size>1?r.ps.size+' 个平台收录':age+(r.p==='微博'?'上榜':'发布'))+'</b>'
  }
  return '<div class="brief">'+escapeText(brief(r))+'</div><div class="metrics">'+fallback+(reads(r)>=0?'<b>热度 '+fmt(r.views)+' 阅读</b>':'')+(Number.isSafeInteger(r.plays)?'<b>播放 '+fmt(r.plays)+'</b>':'')+(r.rank?'<b>'+escapeText(r.p)+'榜 #'+Number(r.rank)+'</b>':'')+(r.heat>0?'<span>平台热值 '+fmt(Number(r.heat))+'</span>':'')+'</div>'
 }
@@ -146,6 +150,7 @@ function compare(a,b){
  if($('sort').value==='阅读量优先')return reads(b)-reads(a)||b.d-a.d
  if($('sort').value==='报道数优先')return b.n-a.n||b.d-a.d
  if($('sort').value==='最新发布')return b.d-a.d
+ if(platform&&mode===1&&!!a.rank!==!!b.rank)return a.rank?-1:1
  return b.d-a.d||(a.rank||999)-(b.rank||999)
 }
 
@@ -178,9 +183,9 @@ function render(){
  if(($('source').value&&r.s!==$('source').value)||($('format').value&&r.f!==$('format').value))continue
  let key=r.t.toLowerCase().replace(/[\s，。！？、：“”《》|_-]/g,'')
  if(!map.has(key))map.set(key,{...r,ss:new Set(),ps:new Set(),links:[]})
- let v=map.get(key);if(reads(r)>reads(v)||reads(r)===reads(v)&&r.d>v.d)map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
+ let v=map.get(key);if(reads(r)>reads(v)||reads(r)===reads(v)&&((r.rank&&!v.rank)||!!r.rank===!!v.rank&&r.d>v.d))map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
  }
- rows=mode===3?ranking([...map.values()]):[...map.values()].filter(r=>classify(r).includes(type)).sort(compare)
+ rows=mode===3?ranking([...map.values()]):[...map.values()].filter(r=>mode===1&&platform&&type==='热点'?r.rank:classify(r).includes(type)).sort(compare)
  $('count').textContent=rows.length
  $('refresh').disabled=!!busy||mode===2||!topics()[0]
  $('list').innerHTML=rows.map((r,i)=>'<article><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><a '+(demo?'':'target="_blank" rel="noopener noreferrer" href="'+escapeText(r.u)+'"')+'>'+escapeText(r.t)+'</a>'+metrics(r)+(mode===3?badge(r):'')+'<div class="meta">'+(mode===3||reads(r)<0?'':r.n>=3?'<span class="pill hot">'+r.n+' 条关联报道</span>':'')+(mode===3?'':'<span class="pill">'+(classify(r).slice(1).filter(x=>x!=='热点'&&x!=='时事新闻').join(' · ')||'时事新闻')+'</span>')+escapeText([...new Set([r.s,mode===3?r.s:r.p,r.f])].join(' · '))+'<time>'+(r.rank?'收录 ':r.p==='微博'?'上榜 ':'')+new Date(r.d*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</time></div>'+(mode===3?refs(r):'')+'</div><button aria-label="收藏或取消收藏" class="push fav '+(fav[r.u]?'on':'')+'">'+(fav[r.u]?'★':'☆')+'</button></article>').join('')||'<div id="empty">'+(busy?'正在同步新闻源…':platform?'当前平台暂无匹配内容，可调整关键词或扩大时间范围。':bad.length&&mode!==2&&!at?'未能获取新闻，请检查网络并刷新':'当前条件下暂无内容，试试放宽时间或切换分类')+'</div>'

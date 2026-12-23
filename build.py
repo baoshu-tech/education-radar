@@ -16,12 +16,48 @@ sources={
 def read(url):
     with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EducationRadar/2.0)'}),timeout=10) as f:
         return f.read(5000000)
+def archive():
+    result={}
+    for url in ['https://solarhell.github.io/hot-search-crawler/latest.json','https://raw.githubusercontent.com/solarhell/hot-search-crawler/HEAD/data/latest-hourly.json']:
+        try:
+            doc=json.loads(read(url))
+            for b in doc['boards']:
+                name={'douyin':'抖音','weibo':'微博','xiaohongshu':'小红书','rednote':'小红书','xhs':'小红书'}.get(b['platform'])
+                if not name or not b.get('ok') or result.get(name):continue
+                ts=pulse.stamp(b.get('fetched_at') or doc['generated_at'])
+                if not 0<=time.time()-ts<86400:continue
+                rows=[]
+                for item in b['items']:
+                    t=item['title'].strip()
+                    u=item.get('url','')
+                    domain=sources[name][1]
+                    if not u.startswith('https://') or not ('.'+(urlsplit(u).hostname or '')).endswith('.'+domain):continue
+                    rows.append(dict(t=t,p=name,s=name+'热榜',u=u,n=1,d=ts,f='话题',rank=int(item['rank']),heat=int(item.get('hot') or 0),summary='',archive=True))
+                result[name]=rows
+            print('Archive',doc.get('generated_at'),{k:len(v) for k,v in result.items()})
+            if len(result)==3:break
+        except Exception as e:print('Archive',type(e).__name__)
+    return result
+def baidu():
+    data=json.loads(read('https://top.baidu.com/api/board?tab=realtime'))['data']['cards'][0]['content']
+    rows=[]
+    for item in data:
+        t=item.get('word')
+        if not t or item.get('isTop'):continue
+        rows.append(dict(t=t,p='百度',s='百度热搜',u='https://www.baidu.com/s?wd='+quote(t),n=1,d=int(time.time()),f='话题',rank=len(rows)+1,heat=int(item.get('hotScore') or 0),summary=pulse.clean(item.get('desc'))[:180]))
+    return rows
+
 def hot(name):
+    if archived.get(name):return archived[name]
+    if name=='百度':
+        try:return baidu()
+        except Exception as e:print('baidu',type(e).__name__)
+
     slug,host=sources[name]
-    urls=['https://60s.viki.moe/v2/'+slug]
+    urls=[]
     if name=='抖音':
-        urls+=['https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/','https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383']
-    urls+=['https://api-hot.imsyy.top/'+{'bili':'bilibili','rednote':'xiaohongshu'}.get(slug,slug)]
+        urls+=['https://aweme.snssdk.com/aweme/v1/hot/search/list/','https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/','https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383']
+    if name=='今日头条':urls.append('https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc')
     for url in urls:
         try:
             doc=json.loads(read(url))
@@ -29,9 +65,9 @@ def hot(name):
             if isinstance(items,dict):items=items.get('word_list',items.get('list',[]))
             out=[]
             for i,item in enumerate(items[:100],1):
-                t=item.get('title') or item.get('word')
+                t=item.get('title') or item.get('word') or item.get('Title')
                 if not isinstance(t,str) or not t.strip():continue
-                u=item.get('link') or item.get('url') or ''
+                u=item.get('link') or item.get('url') or item.get('Url') or ''
                 if u.startswith('//'):u='https:'+u
                 h=urlsplit(u).hostname or ''
                 if not (h==host or h.endswith('.'+host)) or not u.startswith('https://'):
@@ -39,7 +75,7 @@ def hot(name):
                     elif name=='百度':u='https://www.baidu.com/s?wd='+quote(t)
                     elif name=='小红书':u='https://www.xiaohongshu.com/search_result?keyword='+quote(t)
                     else:continue
-                v=item.get('hot_value') or item.get('score') or item.get('hot') or 0
+                v=item.get('HotValue') or item.get('hot_value') or item.get('score') or item.get('hot') or 0
                 out.append(dict(t=t.strip(),p=name,s=name+'热榜',u=u,n=1,d=int(time.time()),f='话题',rank=i,summary=pulse.clean(item.get('desc') or item.get('description') or '')[:200],heat=int(v) if str(v).isdigit() else 0))
             if out:
                 print(name,urlsplit(url).hostname,len(out))
@@ -89,7 +125,34 @@ def extras():
             yield dict(t=clean(x['title']),s=clean(x['owner']['name']),p='哔哩哔哩',f='视频',u='https://www.bilibili.com/video/'+x['bvid'],d=x['pubdate'],n=1,plays=x['stat']['view'],summary=clean(x.get('desc')))
     except Exception as e: print('bili videos',type(e).__name__)
 
+def describe(rows):
+    from collections import defaultdict,Counter
+    groups=defaultdict(list)
+    def grams(t):
+        s=re.sub(r'[\W_]+','',t.lower())
+        return {s[i:i+3] for i in range(len(s)-2)}
+    for i,r in enumerate(rows):
+        for g in grams(r['t']):groups[g].append(i)
+    for i,r in enumerate(rows):
+        if r.get('summary') and not r.get('related'):continue
+        gs=grams(r['t'])
+        counts=Counter(j for g in gs if len(groups[g])<45 for j in groups[g] if j!=i)
+        refs=set()
+        for j,n in counts.most_common(15):
+            if n<4:break
+            v=rows[j]
+            if v['s']==r['s'] or abs(v['d']-r['d'])>172800:continue
+            other=grams(v['t'])
+            if n<0.58*min(len(gs),len(other)) or n<0.27*max(len(gs),len(other)):continue
+            refs.add(v['s'])
+            if not r.get('summary') and len(other-gs)>3 and len(v['t'])>=12:
+                r['summary']='相关报道 · '+v['s']+'「'+v['t'][:85]+'」'
+                r['related']=True
+        if refs:r['mentions']=len(refs)+1
+
 def build():
+    global archived
+    archived=archive()
     with ThreadPoolExecutor(5) as workers:
         topics=dict(zip(sources,workers.map(hot,sources)))
         domains={k:v[1] for k,v in sources.items() if k not in ('百度','微博')}
@@ -117,9 +180,11 @@ def build():
         except Exception:pass
     current={p:sum(r['p']==p for r in rows.values()) for p in list(sources)+['微信公众号','Google 新闻','中国新闻网','必应新闻']}
     print('Current',current)
+    print('Ranked',{k:len(v) for k,v in topics.items()})
     at=int(time.time()) if rows else old.get('at',0)
     for r in old.get('rows',[]):add(r)
     feed=dict(at=at,bad=[p for p,n in current.items() if not n],current=current,rows=sorted(rows.values(),key=lambda r:-r['d'])[:11000])
+    describe(feed['rows'])
     (dest/'feed.json').write_text(json.dumps(feed,ensure_ascii=False))
     print('Articles',len(feed['rows']),'with views',sum('views' in x for x in feed['rows']),'with summary',sum(bool(x.get('summary')) for x in feed['rows']))
 if __name__=='__main__':build()

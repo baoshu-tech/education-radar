@@ -44,7 +44,13 @@ def parse(raw,name,terms=None,kind=''):
         if not title or not re.match('^https?://',link) or not 0<=time.time()-ts<=604800: continue
         if terms and not any(w.lower() in title.lower() for w in terms): continue
         count=len(re.findall(r'<a\s',it.findtext('description') or '',re.I)) if name=='Google 新闻' else 0
-        out.append(dict(t=title,u=link,p=name,s=src,d=ts,f=kind or ('视频' if re.search('视频|直播|Vlog',title,re.I) else '图文'),n=max(1,count)))
+        desc=it.findtext('description') or ''
+        summary=clean(desc).replace(title,'',1).strip(' -…　') if name!='Google 新闻' else ''
+        if name=='Google 新闻':
+            links=[clean(v) for v in re.findall(r'<a\b[^>]*>(.*?)</a>',desc,re.I|re.S)]
+            alt=next((x for x in links if len(x)>10 and x!=title and title not in x and x not in title),'')
+            if alt:summary='相关报道提到「'+alt+'」'
+        out.append(dict(t=title,u=link,summary=summary[:220],p=name,s=src,d=ts,f=kind or ('视频' if re.search('视频|直播|Vlog',title,re.I) else '图文'),n=max(1,count)))
     return out
 BOARD='教育热点综合榜'
 QUERIES=['留学生 OR 留学 OR 海外大学生 OR 海外求学 OR 海归',

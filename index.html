@@ -15,10 +15,11 @@ article{display:grid;grid-template-columns:clamp(54px,6.2vw,105px) minmax(0,1fr)
 @media(max-width:410px){#date{display:none}.tags{justify-content:space-between;gap:4px}#query{font-size:15px}}
 #extra{display:flex;gap:5px 7px;flex-wrap:wrap;padding:0 0 15px}#extra button,#scope button{padding:6px 9px;border:1px solid var(--line);font-size:14px}#extra .active{background:#151515;color:white;border-color:#151515}#extra small{color:inherit;opacity:.78;font-size:12px}#scope:empty{display:none}#scope{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:15px;overflow-wrap:anywhere}#scope button{flex:none}#scope b{min-width:0}.brief{font-size:15px;color:#555;margin:7px 0;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.metrics{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px;color:#666}.metrics b{color:#bf260d}#format{grid-column:1/-1}.tags{gap:6px 12px}.bar #status{min-width:0}.bar button{white-space:nowrap}.bar select{flex-shrink:0}.filters .sources #source{grid-row:2}.hero .tags span{display:none}#sort{max-width:125px}
 @media(max-width:780px){#extra{flex-wrap:nowrap;overflow-x:auto}#extra button{flex:none}.tags{justify-content:flex-start;gap:6px 11px}.tags button{font-size:13px}#sort{width:105px}.bar h2{font-size:20px}#scope{flex-wrap:wrap}.hero .rings{height:88px}.hero form{position:relative}.brief{-webkit-line-clamp:3}}
+.subs:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:15px}.subs span{font-size:14px;font-weight:650;margin-right:10px}.subs button{padding:5px 9px}.subs .active{background:var(--ink);color:white}#extra button:nth-child(2):not(.active){border-color:#222}#extra{scrollbar-width:thin}
 </style>
 <header class="wrap top"><div class="brand"><i class="mark"></i>Pulse Radar</div><span id="date"></span><div class="push"></div><small id="schedule"></small><button id="settings">订阅设置</button></header>
 <main class="wrap"><div class="hero"><h1>热点雷达</h1><svg class="rings" aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMaxYMid slice" stroke="#121211" fill="none"><circle cx="200" cy="100" r="14" stroke-width="5.0"/><circle cx="200" cy="100" r="35" stroke-width="5.9"/><circle cx="200" cy="100" r="56" stroke-width="6.8"/><circle cx="200" cy="100" r="77" stroke-width="7.7"/><circle cx="200" cy="100" r="98" stroke-width="8.6"/><circle cx="200" cy="100" r="119" stroke-width="9.5"/><circle cx="200" cy="100" r="140" stroke-width="10.4"/><circle cx="200" cy="100" r="161" stroke-width="11.3"/><circle cx="200" cy="100" r="182" stroke-width="12.2"/><circle cx="200" cy="100" r="203" stroke-width="13.1"/><circle cx="200" cy="100" r="224" stroke-width="14.0"/></svg><div><form id="form"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" placeholder="搜索行业、事件或关键词" maxlength="60" aria-label="搜索关键词"><button class="main">搜索</button></form><div class="tags" id="quick"></div></div>
-</div><nav id="tabs"></nav><div id="note"></div><div class="row" id="extra" aria-label="按平台筛选"></div><div id="scope"></div>
+</div><nav id="tabs"></nav><div id="note"></div><div class="row" id="extra" aria-label="按平台筛选"></div><div id="scope"></div><div class="subs" id="subtopics" hidden></div><div class="subs" id="accounts" hidden></div>
 <section><div class="filters"><div class="row filterhead"><b>筛选</b><button id="reset" class="push">重置筛选</button><button id="toggle" aria-expanded="false">展开 ＋</button></div><div id="options"><div id="board" hidden><div class="row head"><span style="grid-column:1/-1">榜单设置</span><select class="push" id="weight" aria-label="榜单偏好"><option>均衡</option><option>故事优先</option><option>传播优先</option></select><select id="limit" aria-label="榜单长度"><option value="10">前 10 条</option><option value="30">前 30 条</option><option value="50">前 50 条</option></select></div>
 <div id="fields" class="row"></div><div id="angles" class="row"></div>
 <details><summary>榜单如何排序？</summary>按发布时间、同标题收录平台数、关联报道数与微博上榜信号综合排序。均衡模式给人物生活类适度加分，故事优先加分更多，传播优先取消故事加分。单一来源也能入榜。分类根据标题推断，含收入的个案需要核实。新闻按发布时间筛选，热榜话题按最近一次收录时间筛选。阅读量优先按原文公开浏览量降序，无阅读数的排在后面。平台热值与视频播放量独立展示。收录平台可能引用同一媒体，关联报道数为估算，非全网热搜排名。</details></div><div id="hours" class="row"></div><div id="types" class="row"></div><div class="row sources"><span>来源与形式</span><select id="source" aria-label="媒体"></select><select id="format" aria-label="形式"><option value="">全部形式</option><option>图文</option><option>视频</option><option>图集</option><option>话题</option></select></div></div></div><div><div class="row bar"><h2 id="heading"></h2><b id="count"></b><div class="muted" id="status"></div><select class="push" id="sort" aria-label="排序"><option>默认排序</option><option>阅读量优先</option><option>最新发布</option><option>报道数优先</option></select><button id="refresh">刷新抓取</button></div><div id="list"></div></div></section>
@@ -56,7 +57,7 @@ function buttons(id,label,items,current,fn){
  $(id).innerHTML='<span>'+label+'</span>'+items.map(x=>'<button class="'+(x===current?'active':'')+'">'+escapeText(x)+'</button>').join('')
  $(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(items[i]))
 }
-function reset(){platform='';field='综合';angle='全部视角';hour=24;type='全部';for(let id of ['source','format','sort'])$(id).selectedIndex=0}
+function reset(){timeSet=false;platform='';field='综合';angle='全部视角';hour=24;type='全部';for(let id of ['source','format','sort'])$(id).selectedIndex=0}
 function topics(){return mode===3||mode===1&&!q?[BOARD]:mode===1?[q]:state.topics}
 const BOARD='教育热点综合榜'
 let field='综合',angle='全部视角',weight=localStorage.getItem('radarWeight')||'均衡',limit=30
@@ -76,7 +77,7 @@ function ranking(items){
  let result=[]
  for(let r of items){
   let {tags,lens}=label(r)
-  if(r.p==='Stack Exchange'&&field==='英语')tags=['英语'];if(!tags.length||field!=='综合'&&!tags.includes(field)||angle!=='全部视角'&&angle!==lens)continue
+  if(r.p==='Stack Exchange'&&field==='英语')tags=['英语'];if(r.p==='微信公众号'&&hkGroup(r)>=2&&!tags.includes('教育'))tags.push('教育');if(!tags.length||field!=='综合'&&!tags.includes(field)||angle!=='全部视角'&&angle!==lens)continue
   let age=Math.max(0,(now()-r.d)/3600)
   let score=30*Math.pow(.5,age/24)+Math.min(24,12*(r.ps.size-1))+Math.min(28,7*Math.log2(r.n))+(r.ps.has('微博')||r.rank?14:0)+(lens==='人物生活'?({'均衡':12,'故事优先':35,'传播优先':0}[weight]||0):0)
   result.push({...r,tags,lens,score})
@@ -103,8 +104,8 @@ function refs(r){
 }
 $('weight').onchange=e=>{weight=e.target.value;localStorage.setItem('radarWeight',weight);render()}
 $('limit').onchange=e=>{limit=+e.target.value;render()}
-let platform=''
-const boards=['抖音','小红书','微博','百度','哔哩哔哩','今日头条','微信公众号','Stack Exchange','Google 新闻','中国新闻网','必应新闻']
+let timeSet=false;let platform=''
+const boards=['微信公众号','抖音','小红书','微博','百度','哔哩哔哩','今日头条','Stack Exchange','Google 新闻','中国新闻网','必应新闻']
 function choose(p,all=false){
  platform=p
  $('source').value='';$('format').value='';type='全部'
@@ -113,6 +114,13 @@ function choose(p,all=false){
  render()
 }
 function platformUI(rows,bad){
+ $('subtopics').hidden=!(mode===1&&hkQuery(q))
+ if(!$('subtopics').hidden)buttons('subtopics','香港专题',['香港教育','香港中小学','港八大'],hkAll.test(q)?'香港教育':schoolQ.test(q)?'香港中小学':'港八大',search)
+ $('accounts').hidden=platform!=='微信公众号'&&!wxNames.includes(q)
+ if(!$('accounts').hidden){
+  buttons('accounts','按公众号查看',['全部公众号',...wxNames],wxNames.includes(q)?q:'全部公众号',x=>{platform='微信公众号';search(x==='全部公众号'?'':x)})
+  $('accounts').title='按可核实的账号名称匹配，仅含公开索引可见的推送'
+ }
  const names=[...new Set([...boards,...rows.map(r=>r.p)])]
  const timed=rows.filter(r=>now()-r.d<=3600*hour&&now()>=r.d)
  let count=p=>new Set(timed.filter(r=>!p||r.p===p).map(r=>r.t)).size
@@ -120,6 +128,7 @@ function platformUI(rows,bad){
  $('extra').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(['',...names][i]))
  const missing=platform&&bad.includes(platform)
  if(hosted&&mode!==2)$('note').textContent=missing?platform+' 本轮没有返回新数据，已保留此前收录的内容。':!pool.length?'暂无可用数据，请稍后刷新。':''
+ if(hosted&&mode!==2&&platform==='微信公众号')$('note').textContent=wxNames.includes(q)?'仅显示能核实账号名称的公开文章，空结果不代表该账号没有更新。':'公众号来自公开索引，未覆盖微信全部推送。'
  let more=mode===1&&q&&platform
  $('scope').innerHTML=(mode===1?'<b>'+escapeText((platform||'全部平台')+(q?' · “'+q+'”':' · 全部热点'))+'</b>':'')+(more?'<button id="whole">查看'+escapeText(platform)+'全部热点</button>':'')
  if(mode===1&&platform&&timed.some(r=>r.p===platform&&r.rank))$('scope').innerHTML+='<button id="rankOnly">'+(type==='热点'?'显示全部收录':'仅看上榜话题')+'</button>'
@@ -150,6 +159,10 @@ function compare(a,b){
  if($('sort').value==='阅读量优先')return reads(b)-reads(a)||Number(!!b.rank)-Number(!!a.rank)||b.d-a.d
  if($('sort').value==='报道数优先')return b.n-a.n||b.d-a.d
  if($('sort').value==='最新发布')return b.d-a.d
+ if(mode===1&&hkAll.test(q)){
+  let priority=r=>Number(hkGroup(r)>=2)*4+Number(r.p==='微信公众号')*2+Number(hkGroup(r)===3)
+  return priority(b)-priority(a)||b.d-a.d
+ }
  if(platform&&mode===1&&!!a.rank!==!!b.rank)return a.rank?-1:1
  return b.d-a.d||(a.rank||999)-(b.rank||999)
 }
@@ -163,13 +176,14 @@ function render(){
  let tabs=['每日订阅','搜索结果','我的收藏','教育热榜']
  buttons('tabs','',tabs,tabs[mode],x=>{mode=tabs.indexOf(x);reset();if(mode===1&&!q)$('query').focus();render();if((mode===0||mode===3)&&topics().some(k=>!state.data[k]))refresh()})
  $('tabs').firstChild.remove()
- buttons('hours','时间范围',['24小时内','48小时内','72小时内','7天内'],hour===168?'7天内':hour+'小时内',x=>{hour=x==='7天内'?168:parseInt(x);render()})
+ buttons('hours','时间范围',['24小时内','48小时内','72小时内','7天内'],hour===168?'7天内':hour+'小时内',x=>{timeSet=true;hour=x==='7天内'?168:parseInt(x);render()})
  buttons('types','内容分类',cats,type,x=>{type=x;render()})
  let data=topics().map(k=>state.data[k]).filter(Boolean),bad=[...new Set(data.flatMap(d=>d.bad))],at=Math.max(0,...data.map(d=>d.at))
  $('note').textContent=demo?'离线演示 · 以下为虚构样例。请双击“启动热点雷达.command”进入联网版。':mode===2?'收藏保存在当前浏览器，仍受时间筛选限制。':bad.length?'部分或全部请求失败（'+bad.join('、')+'），仅显示已获取的内容。':''
  $('status').textContent=(mode===3?'跨平台汇总':mode===0?'订阅 · '+state.topics.join(' / '):mode===1?(q?'搜索 · '+q:'平台热点'):'本机收藏')+(busy?'　正在抓取…':at&&mode!==2?'　最近成功更新 '+new Date(at*1000).toLocaleString('zh-CN'):'')
 
  if(hosted&&mode===3&&!busy)$('status').textContent=at?'更新于 '+new Date(at*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'等待首次抓取'
+ if(mode===1&&hkQuery(q))$('status').textContent=(hour===168?'近7天':'近'+hour+'小时')+' · '+(hkAll.test(q)?'教育优先，含香港本地资讯':q)
  if(hosted&&mode===1)$('refresh').textContent='刷新结果'
  else if(hosted)$('refresh').textContent='刷新数据'
  let rows=mode===2?Object.values(fav):data.flatMap(d=>d.rows)
@@ -193,10 +207,36 @@ function render(){
 }
 const samples=[['留学教育','英国多所大学调整秋季入学申请时间',2,7],['家庭教育','孩子的第一部手机，家长该和孩子商量哪些规则？',3,5],['留学教育','新一期世界大学排名发布，亚洲高校表现如何',5,4],['家庭教育','亲子共读活动走进社区图书馆',9,1],['留学教育','浙江多所高校发布国际交流项目招生简章',13,2],['运动','城市马拉松开启报名，新增家庭跑项目',2,8],['运动','篮球联赛决赛集锦',32,4],['家庭教育','青少年心理健康公开课开讲',37,3],['留学教育','香港高校举办本科招生开放日',60,1],['热榜','海外大学生在国外摆摊，称月入十万元',1,8],['热榜','海外大学生在国外摆摊，称月入十万元',2,3],['热榜','夜市摊主用英语和外国游客聊天，意外走红',2,6],['热榜','高三学生放弃保送后，家长为何支持他的决定？',3,4],['热榜','大学宿舍变成创业工作室，毕业后他们还会继续吗？',5,2],['热榜','中考招生方案发布，志愿填报有哪些变化？',7,3],['热榜','老师把英语口语课搬进菜市场',10,2],['热榜','留学生晒出一个月生活费，房租占了一半',30,4]]
 let pool=[],cached=null
+const hkAll=/^(香港|香港教育|香港升学|香港升學|香港留学|香港留學|香港资讯|香港資訊|香港本地|香港学校|香港學校|港校|港教育|香港相关|香港相關|香港教育资讯|香港教育資訊|香江|hong\s*kong|hk)$/i
+const hkEight=/香港(?:中文|科技|城市|理工|浸[会會]|教育)?大[学學]|[岭嶺]南大[学學]|港八|港8|八大港校|八大院校|港[三五]|(?<![海空渔漁])港大(?!桥|橋|道|厦|廈|巴|楼|樓|湾|灣|会|會)|港中文|港中大|港[科城]大|港理工|港浸[会會]|港教大|港[岭嶺]南|港浸大|港理大|港教育大|城大香港|\b(?:HKU|CUHK|HKUST|CityU(?:HK)?|PolyU|HKBU|EdUHK|LUHK)\b|University of Hong Kong|Hong Kong (?:Baptist |Polytechnic |Education )?University|Lingnan University/i
+const hkLocal=/香港|港校|港府|港人|港[币幣]|港澳|[赴在抵来來留返到去回跨驻駐]港|港漂|港籍|港[宝寶]|港[硕碩]|港本申请|港博申请|香港学生|港籍生|港[岛島]|港[剧劇]|新界|九[龙龍]|[湾灣]仔|尖沙咀|中[环環]|[铜銅][锣鑼][湾灣]|[维維]港|[粤粵]港澳大[湾灣][区區]|高才通|[优優]才[计計][划劃]|受[养養]人|一[签簽]多行|[单單]程[证證]|[两兩]地牌|Hong\s*Kong|\bHK\b/i
+const hkSchool=/港小学|港小學|港中学|港中學|[跨深]境[学學]童|跨境生|[国國][际際][学學]校|幼稚[园園]|[中小]一|中小[学學]|小[学學]|中[学學]|高中|初中|插班|直[资資]|官津|[叩敲][门門]|派位|升中|升小|小一入[学學]|[学學][额額]|[学學]位分配|[学學]童|[学學]区|校[网網]|呈分|[文憑凭]{2}[试試]|DSE|[联聯]招|[选選]校|[补補][习習]|[书書]院|[学學]校|[学學]生/i
+const hkSpecific=/港[宝寶]|港籍生|港[硕碩]|港漂|港府|[赴留]港|港校|[深跨]境[学學]童|中一派位|小一派位|[叩敲][门門]位|自行分配[学學]位|中[学學]文[凭憑][试試]|文[凭憑][试試]|HKDSE|DSE|JUPAS|呈分[试試]|高才通|[优優]才[计計][划劃]|港籍学童/i
+const hkEducation=/教育|[学學]校|[学學]生|[学學]位|[学學][费費]|大[学學]|院校|留[学學]|升[学學]|招生|[硕碩]士|博士|本科|[奖獎][学學]金|[录錄]取|[报報]考|推免|研[学學]|[课課]程|英[语語]|雅思|[书書]院|[学學]院|[学學]科|[专專][业業]|[学學]期|[师師]生|[教老][师師]|家[长長]|校[长長]|校园|校園|考[试試]|幼[儿兒]|人才|[签簽][证證]|[报報]名|[申請请]{2}/i
+function hkGroup(r){
+ const a=[r.t,r.summary||'',r.s].join(' ')
+ const local=hkLocal.test(a)||hkSpecific.test(a)||hkEight.test(a)
+ if(!local)return 0
+ if(hkEight.test(a))return 3
+ if(hkSchool.test(a)||hkEducation.test(a)||hkSpecific.test(a))return 2
+ return 1
+}
+const schoolQ=/^(香港中小[学學]|香港中[学學]|香港小[学學]|香港插班|香港升中|香港升小|香港[国國][际際][学學]校|香港K12)$/i
+const eightQ=/^(港八|港8|港八大|香港八大|香港八大高校|香港八大院校|八大港校|香港高校|香港大[学學]排名|港八所)$/i
+const hkQuery=k=>hkAll.test(k)||schoolQ.test(k)||eightQ.test(k)
+const wxNames=['留学杂志','谷雨星球']
+function context(r){return [r.t,r.summary,r.s].filter(Boolean).join(' ')}
+
 function match(k){
+ k=k.trim()
+ if(hkAll.test(k))return pool.filter(r=>hkGroup(r)>0)
+ if(schoolQ.test(k))return pool.filter(r=>hkGroup(r)&&hkSchool.test(context(r)))
+ if(eightQ.test(k))return pool.filter(r=>hkEight.test(context(r)))
+ if(wxNames.includes(k))return pool.filter(r=>r.p==='微信公众号'&&r.s.includes(k))
+
  if(k===BOARD)return pool
- let re={'留学教育':fields['留学'],'香港教育':/香港.{0,12}(学校|中小学|大学|教育|留学|插班|高校|中学|升学|学生|招生|学位|考试|读书|课程)|港校|港大|港中文|港科大|港八大|港理工|港浸会|香港高考|赴港升学|香港文凭试|DSE/i,'英语':fields['英语'],'家庭教育':/家长|家庭教育|亲子|青春期|孩子|父母|育儿|儿童心理|陪读/,'运动':/运动|体育|马拉松|网球|篮球|足球|乒乓球|羽毛球|跑步|奥运/,'高校动态':/大学|学院|高校|招生/}[k]
- return pool.filter(r=>k==='英语'&&r.p==='Stack Exchange'||(re instanceof RegExp?re.test(r.t):r.t.toLowerCase().includes(k.toLowerCase())))
+ let re={'留学教育':fields['留学'],'英语':fields['英语'],'家庭教育':/家长|家庭教育|亲子|青春期|孩子|父母|育儿|儿童心理|陪读/,'运动':/运动|体育|马拉松|网球|篮球|足球|乒乓球|羽毛球|跑步|奥运/,'高校动态':/大学|学院|高校|招生/}[k]
+ return pool.filter(r=>k==='英语'&&r.p==='Stack Exchange'||(re instanceof RegExp?re.test(context(r)):context(r).toLowerCase().includes(k.toLowerCase())))
 }
 async function load(){
  if(hosted){
@@ -231,7 +271,7 @@ async function refresh(){
  busy++;render()
  try{await post('search',topics());await load()}catch{alert(hosted?'内容库暂时无法更新，请稍后重试。':'无法连接本地服务，请重新启动热点雷达。')}finally{busy--;render()}
 }
-function search(x){q=x.trim();$('query').value=q;let prev=platform;let savedHour=hour;mode=1;reset();platform=prev;hour=savedHour;refresh()}
+function search(x){q=x.trim();$('query').value=q;let prev=wxNames.includes(q)?'微信公众号':platform;let savedHour=!timeSet&&(hkQuery(q)||wxNames.includes(q))?72:hour;mode=1;let wasSet=timeSet;reset();timeSet=wasSet;platform=prev;hour=savedHour;refresh()}
 $('form').onsubmit=e=>{e.preventDefault();search($('query').value)}
 $('settings').onclick=()=>{$('words').value=state.topics.join('\n');$('clock').value=state.clock;$('modal').showModal()}
 $('cancel').onclick=()=>$('modal').close()

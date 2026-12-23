@@ -107,7 +107,7 @@ let platform=''
 const boards=['抖音','小红书','微博','百度','哔哩哔哩','今日头条','微信公众号','Stack Exchange','Google 新闻','中国新闻网','必应新闻']
 function choose(p,all=false){
  platform=p
- $('source').value='';$('format').value='';type='全部';$('sort').selectedIndex=0
+ $('source').value='';$('format').value='';type='全部'
  if(mode===3&&p||all){mode=1;q='';$('query').value=''}
 
  render()
@@ -147,7 +147,7 @@ function metrics(r){
  return '<div class="brief">'+escapeText(brief(r))+'</div><div class="metrics">'+fallback+(reads(r)>=0?'<b>热度 '+fmt(r.views)+' 阅读</b>':'')+(Number.isSafeInteger(r.plays)?'<b>播放 '+fmt(r.plays)+'</b>':'')+(r.rank?'<b>'+escapeText(r.p)+'榜 #'+Number(r.rank)+'</b>':'')+(r.heat>0?'<span>平台热值 '+fmt(Number(r.heat))+'</span>':'')+'</div>'
 }
 function compare(a,b){
- if($('sort').value==='阅读量优先')return reads(b)-reads(a)||b.d-a.d
+ if($('sort').value==='阅读量优先')return reads(b)-reads(a)||Number(!!b.rank)-Number(!!a.rank)||b.d-a.d
  if($('sort').value==='报道数优先')return b.n-a.n||b.d-a.d
  if($('sort').value==='最新发布')return b.d-a.d
  if(platform&&mode===1&&!!a.rank!==!!b.rank)return a.rank?-1:1
@@ -183,7 +183,7 @@ function render(){
  if(($('source').value&&r.s!==$('source').value)||($('format').value&&r.f!==$('format').value))continue
  let key=r.t.toLowerCase().replace(/[\s，。！？、：“”《》|_-]/g,'')
  if(!map.has(key))map.set(key,{...r,ss:new Set(),ps:new Set(),links:[]})
- let v=map.get(key);if(reads(r)>reads(v)||reads(r)===reads(v)&&((r.rank&&!v.rank)||!!r.rank===!!v.rank&&r.d>v.d))map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
+ let v=map.get(key);const info=[r.summary,v.summary].filter(Boolean).sort((a,b)=>b.length-a.length)[0];if(reads(r)>reads(v)||reads(r)===reads(v)&&((r.rank&&!v.rank)||!!r.rank===!!v.rank&&r.d>v.d))map.set(key,v={...r,ss:v.ss,ps:v.ps,links:v.links,n:Math.max(v.n,r.n)});if(info)v.summary=info;v.ss.add(r.s);v.ps.add(r.p);if(!v.links.some(x=>x.u===r.u))v.links.push({p:r.p,s:r.s,u:r.u});v.n=Math.max(r.n,v.n,v.ss.size)
  }
  rows=mode===3?ranking([...map.values()]):[...map.values()].filter(r=>mode===1&&platform&&type==='热点'?r.rank:classify(r).includes(type)).sort(compare)
  $('count').textContent=rows.length
@@ -231,7 +231,7 @@ async function refresh(){
  busy++;render()
  try{await post('search',topics());await load()}catch{alert(hosted?'内容库暂时无法更新，请稍后重试。':'无法连接本地服务，请重新启动热点雷达。')}finally{busy--;render()}
 }
-function search(x){q=x.trim();$('query').value=q;let prev=platform;mode=1;reset();platform=prev;refresh()}
+function search(x){q=x.trim();$('query').value=q;let prev=platform;let savedHour=hour;mode=1;reset();platform=prev;hour=savedHour;refresh()}
 $('form').onsubmit=e=>{e.preventDefault();search($('query').value)}
 $('settings').onclick=()=>{$('words').value=state.topics.join('\n');$('clock').value=state.clock;$('modal').showModal()}
 $('cancel').onclick=()=>$('modal').close()

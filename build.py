@@ -145,10 +145,27 @@ def describe(rows):
             other=grams(v['t'])
             if n<0.58*min(len(gs),len(other)) or n<0.27*max(len(gs),len(other)):continue
             refs.add(v['s'])
+            if v.get('summary') and not v.get('related') and len(v['summary'])>=18 and n>=0.88*max(len(gs),len(other)) and not re.search('相关报道|^https?',v['summary']):
+                r['summary']=v['s']+' · '+v['summary'][:140]
+                r['related']=True
+
             if not r.get('summary') and len(other-gs)>3 and len(v['t'])>=12:
                 r['summary']='相关报道 · '+v['s']+'「'+v['t'][:85]+'」'
                 r['related']=True
         if refs:r['mentions']=len(refs)+1
+    changed=0
+    for r in rows:
+        if r.get('summary') or not r.get('rank'):continue
+        gs=grams(r['t'])
+        for j,n in Counter(j for g in gs for j in groups[g]).most_common(12):
+            v=rows[j]
+            if v['s']==r['s'] or abs(v['d']-r['d'])>86400 or len(v['t'])<len(r['t'])+5:continue
+            if n<max(4,len(gs)*0.68):continue
+            r['summary']='相关报道 · '+v['s']+'「'+v['t'][:85]+'」'
+            r['related']=True
+            changed+=1
+            break
+    print('Chart context',changed)
 
 def build():
     global archived
@@ -163,6 +180,7 @@ def build():
     data=pulse.read()['data']
     rows={}
     def add(r):
+        if re.search(r'(的主页|个人主页|个人空间|个人资料|的抖音号|的抖音主页|抖音用户主页|的全部作品|的个人中心)(?:[ _|·-].*)?$',r['t'].strip()):return
         if r['p']=='微博热搜':r['p']='微博'
         key=(r['p'],r['t'] if r.get('rank') else r['u'])
         if urlsplit(r['u']).scheme in ('http','https') and 0<=time.time()-r['d']<604800:rows.setdefault(key,r)

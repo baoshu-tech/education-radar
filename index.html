@@ -77,7 +77,7 @@ function ranking(items){
  let result=[]
  for(let r of items){
   let {tags,lens}=label(r)
-  if(r.p==='Stack Exchange'&&field==='英语')tags=['英语'];if(r.p==='微信公众号'&&hkGroup(r)>=2&&!tags.includes('教育'))tags.push('教育');if(!tags.length||field!=='综合'&&!tags.includes(field)||angle!=='全部视角'&&angle!==lens)continue
+  if(r.s==='经济学人双语精读'&&!tags.includes('英语'))tags.push('英语');if(r.p==='Stack Exchange'&&field==='英语')tags=['英语'];if(r.p==='微信公众号'&&hkGroup(r)>=2&&!tags.includes('教育'))tags.push('教育');if(!tags.length||field!=='综合'&&!tags.includes(field)||angle!=='全部视角'&&angle!==lens)continue
   let age=Math.max(0,(now()-r.d)/3600)
   let score=30*Math.pow(.5,age/24)+Math.min(24,12*(r.ps.size-1))+Math.min(28,7*Math.log2(r.n))+(r.ps.has('微博')||r.rank?14:0)+(lens==='人物生活'?({'均衡':12,'故事优先':35,'传播优先':0}[weight]||0):0)
   result.push({...r,tags,lens,score})
@@ -131,7 +131,7 @@ function platformUI(rows,bad){
  $('extra').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(['',...names][i]))
  const missing=platform&&bad.includes(platform)
  if(hosted&&mode!==2)$('note').textContent=missing?platform+' 本轮没有返回新数据，已保留此前收录的内容。':!pool.length?'暂无可用数据，请稍后刷新。':''
- if(hosted&&mode!==2&&platform==='微信公众号')$('note').textContent=wxNames.includes(q)?'仅显示能核实账号名称的公开文章，空结果不代表该账号没有更新。':'按账号监测公开文章存档，标注“存档”的链接指向文章存档。覆盖范围受来源更新限制。'
+ if(hosted&&mode!==2&&platform==='微信公众号')$('note').textContent=wxNames.includes(q)?'仅显示能核实账号名称的公开文章，空结果不代表该账号没有更新。':'公众号来源包括 Wechat2RSS 和公开存档，按原始发布时间筛选。仅覆盖可订阅的部分账号。'
  if(hosted&&mode!==2&&platform==='小红书')$('note').textContent='来自小红书公开热榜快照，按话题去重，不含全站笔记检索。'
  let more=mode===1&&q&&platform
  $('scope').innerHTML=(mode===1?'<b>'+escapeText((platform||'全部平台')+(q?' · “'+q+'”':' · 全部热点'))+'</b>':'')+(more?'<button id="whole">查看'+escapeText(platform)+'全部热点</button>':'')
@@ -240,7 +240,7 @@ function match(k){
 
  if(k===BOARD)return pool
  let re={'留学教育':fields['留学'],'英语':fields['英语'],'家庭教育':/家长|家庭教育|亲子|青春期|孩子|父母|育儿|儿童心理|陪读/,'运动':/运动|体育|马拉松|网球|篮球|足球|乒乓球|羽毛球|跑步|奥运/,'高校动态':/大学|学院|高校|招生/}[k]
- return pool.filter(r=>k==='英语'&&r.p==='Stack Exchange'||(re instanceof RegExp?re.test(context(r)):context(r).toLowerCase().includes(k.toLowerCase())))
+ return pool.filter(r=>k==='英语'&&(r.p==='Stack Exchange'||r.s==='经济学人双语精读')||(re instanceof RegExp?re.test(context(r)):context(r).toLowerCase().includes(k.toLowerCase())))
 }
 async function load(){
  if(hosted){
